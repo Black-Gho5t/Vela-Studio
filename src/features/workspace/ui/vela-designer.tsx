@@ -1,8 +1,6 @@
 import * as React from "react";
-import { 
-  Layout, Box, Type, Smartphone, CheckSquare, 
-  Settings2, Component, Layers 
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CheckmarkSquare02Icon, ComponentIcon, CubeIcon, Layers01Icon, Layout01Icon, Settings02Icon, SmartPhone01Icon, TextFontIcon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { invoke } from "@tauri-apps/api/core";
@@ -62,11 +60,11 @@ const initialTree: WidgetNode = {
 };
 
 const WIDGET_CATALOG = [
-  { type: "Container", icon: Box, label: "Container" },
-  { type: "Column", icon: Layout, label: "Column" },
-  { type: "Row", icon: Layout, label: "Row", rotate: true },
-  { type: "Text", icon: Type, label: "Text" },
-  { type: "ElevatedButton", icon: CheckSquare, label: "Button" },
+  { type: "Container", icon: CubeIcon, label: "Container" },
+  { type: "Column", icon: Layout01Icon, label: "Column" },
+  { type: "Row", icon: Layout01Icon, label: "Row", rotate: true },
+  { type: "Text", icon: TextFontIcon, label: "Text" },
+  { type: "ElevatedButton", icon: CheckmarkSquare02Icon, label: "Button" },
 ] as const;
 
 type CatalogItem = {
@@ -126,7 +124,7 @@ function PaletteItem({ item }: { item: CatalogItem }) {
         isDragging && "opacity-50 ring-2 ring-primary ring-offset-1 ring-offset-background"
       )}
     >
-      <item.icon className={cn("size-5 text-muted-foreground", item.rotate && "-rotate-90")} />
+      <HugeiconsIcon icon={item.icon} strokeWidth={2} className={cn("size-5 text-muted-foreground", item.rotate && "-rotate-90")} />
       <span className="text-[10px] font-medium text-muted-foreground">{item.label}</span>
     </div>
   );
@@ -341,7 +339,7 @@ export function VelaDesigner({ code, filePath }: { code?: string; filePath?: str
   };
 
   const activeIcon = activeDragType ? TYPED_WIDGET_CATALOG.find(i => i.type === activeDragType)?.icon : null;
-  const ActiveIconComp = activeIcon || Box;
+  const activeIconComp = activeIcon || CubeIcon;
 
   // Helper to find a node by ID
   const findNode = (root: WidgetNode, id: string): WidgetNode | null => {
@@ -368,7 +366,7 @@ export function VelaDesigner({ code, filePath }: { code?: string; filePath?: str
         {/* LEFT: Component Palette */}
         <div className="w-56 shrink-0 flex flex-col border-r border-border/50 bg-muted/20 min-h-0 h-full">
           <div className="flex h-9 items-center px-3 border-b border-border/50 bg-muted/40">
-            <Component className="size-4 mr-2 text-muted-foreground" />
+            <HugeiconsIcon icon={ComponentIcon} className="size-4 mr-2 text-muted-foreground" />
             <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Widgets</span>
           </div>
           <div className="p-3 grid grid-cols-2 gap-2">
@@ -381,7 +379,7 @@ export function VelaDesigner({ code, filePath }: { code?: string; filePath?: str
         {/* CENTER: Canvas (Live Device Mockup) */}
         <div ref={containerRef} className="flex-1 flex items-center justify-center bg-black/5 dark:bg-black/40 overflow-hidden relative min-h-0 min-w-0">
           <div className="absolute top-4 right-4 flex items-center gap-2 bg-background/80 backdrop-blur border border-border rounded-full px-3 py-1.5 shadow-sm z-50">
-            <Smartphone className="size-4 text-primary" />
+            <HugeiconsIcon icon={SmartPhone01Icon} className="size-4 text-primary" />
             <span className="text-xs font-medium">Live Canvas (DND Enabled)</span>
           </div>
 
@@ -403,14 +401,14 @@ export function VelaDesigner({ code, filePath }: { code?: string; filePath?: str
         {/* RIGHT: Properties Inspector */}
         <div className="w-64 shrink-0 flex flex-col border-l border-border/50 bg-muted/20 min-h-0 h-full">
           <div className="flex h-9 items-center px-3 border-b border-border/50 bg-muted/40">
-            <Settings2 className="size-4 mr-2 text-muted-foreground" />
+            <HugeiconsIcon icon={Settings02Icon} className="size-4 mr-2 text-muted-foreground" />
             <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Properties</span>
           </div>
           
           <div className="p-4 flex flex-col gap-6 overflow-y-auto">
             {!selectedId ? (
               <div className="flex flex-col items-center justify-center h-40 text-center opacity-50">
-                <Layers className="size-8 mb-2" />
+                <HugeiconsIcon icon={Layers01Icon} className="size-8 mb-2" />
                 <p className="text-xs">Drag widgets to the canvas. Select a widget to inspect properties.</p>
               </div>
             ) : (
@@ -545,7 +543,7 @@ export function VelaDesigner({ code, filePath }: { code?: string; filePath?: str
       <DragOverlay>
         {activeDragType ? (
           <div className="flex items-center gap-2 p-2 rounded-lg border border-primary/50 bg-background/80 backdrop-blur shadow-xl ring-2 ring-primary">
-            <ActiveIconComp className="size-5 text-primary" />
+            <HugeiconsIcon icon={activeIconComp} strokeWidth={2} className="size-5 text-primary" />
             <span className="text-xs font-medium">{activeDragType}</span>
           </div>
         ) : null}

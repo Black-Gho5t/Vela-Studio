@@ -1,18 +1,6 @@
 import * as React from "react";
-import {
-  MousePointer2,
-  Hand,
-  Frame,
-  Section,
-  Square,
-  Circle,
-  Slash,
-  Image as ImageIcon,
-  Type,
-  Ruler,
-  Code2,
-  ChevronDown,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowDown01Icon, CircleIcon, Cursor01Icon, FrameIcon, HandGrabIcon, Image01Icon, RulerIcon, SectionIcon, SlashIcon, SourceCodeIcon, SquareIcon, TextFontIcon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
@@ -65,7 +53,7 @@ export function DesignerDock({
     }
   }, [activeTool]);
 
-  const ActiveIcon = isHandActive || (!isMoveActive && lastMoveTool === "hand") ? Hand : MousePointer2;
+  const activeIcon = isHandActive || (!isMoveActive && lastMoveTool === "hand") ? HandGrabIcon : Cursor01Icon;
   const activeLabel = isHandActive || (!isMoveActive && lastMoveTool === "hand") ? "Mano (H)" : "Mover (V)";
 
   // Frame / Section state and last tool memory
@@ -82,7 +70,7 @@ export function DesignerDock({
     }
   }, [activeTool]);
 
-  const FrameActiveIcon = isSectionActive || (!isFrameActive && lastFrameTool === "section") ? Section : Frame;
+  const frameActiveIcon = isSectionActive || (!isFrameActive && lastFrameTool === "section") ? SectionIcon : FrameIcon;
   const frameActiveLabel = isSectionActive || (!isFrameActive && lastFrameTool === "section") ? "Sección (Shift+S)" : "Screen (F)";
 
   // Shape tools state and last tool memory
@@ -109,16 +97,16 @@ export function DesignerDock({
 
   const shapeConfig: Record<
     ShapeToolType,
-    { icon: React.ComponentType<{ className?: string }>; label: string }
+    { icon: typeof SquareIcon; label: string }
   > = {
-    shape: { icon: Square, label: "Rectángulo (R)" },
-    ellipse: { icon: Circle, label: "Elipse (O)" },
-    line: { icon: Slash, label: "Línea (L)" },
-    image: { icon: ImageIcon, label: "Imagen (⇧⌘K)" },
+    shape: { icon: SquareIcon, label: "Rectángulo (R)" },
+    ellipse: { icon: CircleIcon, label: "Elipse (O)" },
+    line: { icon: SlashIcon, label: "Línea (L)" },
+    image: { icon: Image01Icon, label: "Imagen (⇧⌘K)" },
   };
 
   const currentShape = shapeConfig[isShapeActive ? (activeTool as ShapeToolType) : lastShapeTool];
-  const ShapeActiveIcon = currentShape.icon;
+  const shapeActiveIcon = currentShape.icon;
   const shapeActiveLabel = currentShape.label;
 
   return (
@@ -150,7 +138,7 @@ export function DesignerDock({
               />
             }
           >
-            <ActiveIcon className="size-4 shrink-0" />
+            <HugeiconsIcon icon={activeIcon} strokeWidth={2} className="size-4 shrink-0" />
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={8}>
             <span className="text-xs font-medium">{activeLabel}</span>
@@ -172,7 +160,7 @@ export function DesignerDock({
               />
             }
           >
-            <ChevronDown className={cn("size-3 transition-transform duration-150", isMenuOpen && "rotate-180")} />
+            <HugeiconsIcon icon={ArrowDown01Icon} className={cn("size-3 transition-transform duration-150", isMenuOpen && "rotate-180")} />
           </DropdownMenuTrigger>
 
           <DropdownMenuContent side="top" align="center" sideOffset={10} className="w-52 p-1">
@@ -188,7 +176,7 @@ export function DesignerDock({
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <MousePointer2 className="size-3.5" />
+                  <HugeiconsIcon icon={Cursor01Icon} className="size-3.5" />
                   <div className="flex flex-col">
                     <span>Mover</span>
                     <span className="text-[10px] text-muted-foreground">Editar e interactuar</span>
@@ -208,7 +196,7 @@ export function DesignerDock({
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <Hand className="size-3.5" />
+                  <HugeiconsIcon icon={HandGrabIcon} className="size-3.5" />
                   <div className="flex flex-col">
                     <span>Mano</span>
                     <span className="text-[10px] text-muted-foreground">Navegar y zoom</span>
@@ -237,7 +225,7 @@ export function DesignerDock({
               />
             }
           >
-            <FrameActiveIcon className="size-4 shrink-0" />
+            <HugeiconsIcon icon={frameActiveIcon} strokeWidth={2} className="size-4 shrink-0" />
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={8}>
             <span className="text-xs font-medium">{frameActiveLabel}</span>
@@ -259,7 +247,7 @@ export function DesignerDock({
               />
             }
           >
-            <ChevronDown className={cn("size-3 transition-transform duration-150", isFrameMenuOpen && "rotate-180")} />
+            <HugeiconsIcon icon={ArrowDown01Icon} className={cn("size-3 transition-transform duration-150", isFrameMenuOpen && "rotate-180")} />
           </DropdownMenuTrigger>
 
           <DropdownMenuContent side="top" align="center" sideOffset={10} className="w-52 p-1">
@@ -275,7 +263,7 @@ export function DesignerDock({
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <Frame className="size-3.5" />
+                  <HugeiconsIcon icon={FrameIcon} className="size-3.5" />
                   <div className="flex flex-col">
                     <span>Screen</span>
                     <span className="text-[10px] text-muted-foreground">Crear pantalla o contenedor</span>
@@ -295,7 +283,7 @@ export function DesignerDock({
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <Section className="size-3.5" />
+                  <HugeiconsIcon icon={SectionIcon} className="size-3.5" />
                   <div className="flex flex-col">
                     <span>Sección</span>
                     <span className="text-[10px] text-muted-foreground">Organizar y agrupar marcos</span>
@@ -324,7 +312,7 @@ export function DesignerDock({
               />
             }
           >
-            <ShapeActiveIcon className="size-4 shrink-0" />
+            <HugeiconsIcon icon={shapeActiveIcon} strokeWidth={2} className="size-4 shrink-0" />
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={8}>
             <span className="text-xs font-medium">{shapeActiveLabel}</span>
@@ -346,7 +334,7 @@ export function DesignerDock({
               />
             }
           >
-            <ChevronDown className={cn("size-3 transition-transform duration-150", isShapeMenuOpen && "rotate-180")} />
+            <HugeiconsIcon icon={ArrowDown01Icon} className={cn("size-3 transition-transform duration-150", isShapeMenuOpen && "rotate-180")} />
           </DropdownMenuTrigger>
 
           <DropdownMenuContent side="top" align="center" sideOffset={10} className="w-56 p-1">
@@ -362,7 +350,7 @@ export function DesignerDock({
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <Square className="size-3.5" />
+                  <HugeiconsIcon icon={SquareIcon} className="size-3.5" />
                   <div className="flex flex-col">
                     <span>Rectángulo</span>
                     <span className="text-[10px] text-muted-foreground">Container / Card</span>
@@ -382,7 +370,7 @@ export function DesignerDock({
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <Circle className="size-3.5" />
+                  <HugeiconsIcon icon={CircleIcon} className="size-3.5" />
                   <div className="flex flex-col">
                     <span>Elipse</span>
                     <span className="text-[10px] text-muted-foreground">Círculo / Avatar</span>
@@ -402,7 +390,7 @@ export function DesignerDock({
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <Slash className="size-3.5" />
+                  <HugeiconsIcon icon={SlashIcon} className="size-3.5" />
                   <div className="flex flex-col">
                     <span>Línea</span>
                     <span className="text-[10px] text-muted-foreground">Divisor / Separador</span>
@@ -422,7 +410,7 @@ export function DesignerDock({
                 )}
               >
                 <div className="flex items-center gap-2">
-                  <ImageIcon className="size-3.5" />
+                  <HugeiconsIcon icon={Image01Icon} className="size-3.5" />
                   <div className="flex flex-col">
                     <span>Imagen / Video...</span>
                     <span className="text-[10px] text-muted-foreground">Asset o URL</span>
@@ -451,7 +439,7 @@ export function DesignerDock({
               />
             }
           >
-            <Type className="size-4 shrink-0" />
+            <HugeiconsIcon icon={TextFontIcon} className="size-4 shrink-0" />
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={8}>
             <span className="text-xs font-medium">Texto (T)</span>
@@ -481,7 +469,7 @@ export function DesignerDock({
               />
             }
           >
-            <Ruler className="size-3.5" />
+            <HugeiconsIcon icon={RulerIcon} className="size-3.5" />
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={8}>
             <span className="text-xs font-medium">Reglas de medición (Shift + R)</span>
@@ -505,7 +493,7 @@ export function DesignerDock({
               />
             }
           >
-            <Code2 className="size-3.5" />
+            <HugeiconsIcon icon={SourceCodeIcon} className="size-3.5" />
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={8}>
             <span className="text-xs font-medium">Modo Desarrollador (código Flutter)</span>

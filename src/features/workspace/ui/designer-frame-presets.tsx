@@ -1,12 +1,6 @@
 import * as React from "react";
-import {
-  Smartphone,
-  ChevronDown,
-  GripVertical,
-  Plus,
-  Tablet,
-  Monitor,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowDown01Icon, ComputerIcon, DragDropVerticalIcon, PlusSignIcon, SmartPhone01Icon, Tablet01Icon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
 
 export type DeviceFrameType = "iphone" | "android";
@@ -146,7 +140,7 @@ export function DesignerFramePresets({
           className="flex w-full items-center justify-between px-3 py-2 text-left transition-colors hover:bg-muted/50"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <Smartphone className="size-3.5 text-primary shrink-0" />
+            <HugeiconsIcon icon={SmartPhone01Icon} className="size-3.5 text-primary shrink-0" />
             <span className="text-xs font-semibold text-foreground tracking-tight">
               Teléfono
             </span>
@@ -154,7 +148,7 @@ export function DesignerFramePresets({
               {PHONE_PRESETS.length}
             </span>
           </div>
-          <ChevronDown
+          <HugeiconsIcon icon={ArrowDown01Icon}
             className={cn(
               "size-3.5 text-muted-foreground transition-transform duration-200",
               !phoneOpen && "-rotate-90"
@@ -186,7 +180,7 @@ export function DesignerFramePresets({
                         : "border-emerald-500/20 bg-emerald-500/10 text-emerald-500 group-hover:bg-emerald-500/20"
                     )}
                   >
-                    <Smartphone className="size-3.5" />
+                    <HugeiconsIcon icon={SmartPhone01Icon} className="size-3.5" />
                   </div>
 
                   {/* Device Info */}
@@ -206,9 +200,9 @@ export function DesignerFramePresets({
                     title="Añadir al canvas"
                     className="flex size-6 items-center justify-center rounded-md hover:bg-primary/10 hover:text-primary transition-colors"
                   >
-                    <Plus className="size-3.5" />
+                    <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
                   </div>
-                  <GripVertical className="size-3.5 text-muted-foreground/50" />
+                  <HugeiconsIcon icon={DragDropVerticalIcon} className="size-3.5 text-muted-foreground/50" />
                 </div>
               </div>
             ))}
@@ -224,7 +218,7 @@ export function DesignerFramePresets({
           className="flex w-full items-center justify-between px-3 py-2 text-left transition-colors hover:bg-muted/50"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <Tablet className="size-3.5 text-muted-foreground shrink-0" />
+            <HugeiconsIcon icon={Tablet01Icon} className="size-3.5 text-muted-foreground shrink-0" />
             <span className="text-xs font-semibold text-foreground tracking-tight">
               Tablet
             </span>
@@ -232,7 +226,7 @@ export function DesignerFramePresets({
               (Próximamente)
             </span>
           </div>
-          <ChevronDown
+          <HugeiconsIcon icon={ArrowDown01Icon}
             className={cn(
               "size-3.5 text-muted-foreground transition-transform duration-200",
               !tabletOpen && "-rotate-90"
@@ -255,7 +249,7 @@ export function DesignerFramePresets({
           className="flex w-full items-center justify-between px-3 py-2 text-left transition-colors hover:bg-muted/50"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <Monitor className="size-3.5 text-muted-foreground shrink-0" />
+            <HugeiconsIcon icon={ComputerIcon} className="size-3.5 text-muted-foreground shrink-0" />
             <span className="text-xs font-semibold text-foreground tracking-tight">
               Escritorio
             </span>
@@ -263,7 +257,7 @@ export function DesignerFramePresets({
               (Próximamente)
             </span>
           </div>
-          <ChevronDown
+          <HugeiconsIcon icon={ArrowDown01Icon}
             className={cn(
               "size-3.5 text-muted-foreground transition-transform duration-200",
               !desktopOpen && "-rotate-90"

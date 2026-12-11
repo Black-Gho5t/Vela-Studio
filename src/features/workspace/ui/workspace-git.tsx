@@ -1,16 +1,5 @@
-import {
-  Check,
-  ChevronDown,
-  GitBranch,
-  GitCommit,
-  Globe,
-  Loader2,
-  Minus,
-  MoreHorizontal,
-  Plus,
-  RefreshCcw,
-  Sparkles,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowDown01Icon, GitBranchIcon, GitCommitHorizontalIcon, Globe02Icon, Loading03Icon, MinusSignIcon, MoreHorizontalIcon, PlusSignIcon, RefreshCcwIcon, SparklesIcon, Tick02Icon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 import { FileIcon } from "./file-icon";
 
@@ -193,19 +182,19 @@ export function WorkspaceGit() {
           </h2>
           {branch && (
             <span className="flex items-center gap-1 rounded bg-muted/60 px-1.5 py-0.5 text-[10px] font-medium text-foreground truncate">
-              <GitBranch className="size-3 text-primary shrink-0" />
+              <HugeiconsIcon icon={GitBranchIcon} className="size-3 text-primary shrink-0" />
               <span className="truncate">{branch}</span>
             </span>
           )}
         </div>
         <div className="flex items-center gap-0.5">
           <GitActionIcon
-            icon={RefreshCcw}
+            icon={RefreshCcwIcon}
             tooltip="Refresh Status"
             onClick={refreshGit}
             isLoading={isLoading}
           />
-          <GitActionIcon icon={MoreHorizontal} tooltip="More Actions" />
+          <GitActionIcon icon={MoreHorizontalIcon} tooltip="More Actions" />
         </div>
       </div>
 
@@ -231,7 +220,7 @@ export function WorkspaceGit() {
               size="xs"
               className="absolute right-1.5 bottom-1.5 h-5 text-[10px] text-primary hover:bg-primary/10 gap-1 px-1.5"
             >
-              <Sparkles className="size-3" />
+              <HugeiconsIcon icon={SparklesIcon} className="size-3" />
               <span>Generate</span>
             </Button>
           </div>
@@ -245,9 +234,9 @@ export function WorkspaceGit() {
               className="h-8 flex-1 gap-1.5 text-xs font-medium"
             >
               {isCommitting ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <HugeiconsIcon icon={Loading03Icon} className="size-3.5 animate-spin" />
               ) : (
-                <Check className="size-3.5" />
+                <HugeiconsIcon icon={Tick02Icon} className="size-3.5" />
               )}
               {isCommitting ? "Committing..." : "Commit"}
             </Button>
@@ -267,7 +256,7 @@ export function WorkspaceGit() {
                   <button className="flex items-center gap-1 px-3 py-2 text-[11px] font-medium text-muted-foreground uppercase tracking-wider hover:text-foreground transition-colors flex-1 text-left" />
                 }
               >
-                <ChevronDown
+                <HugeiconsIcon icon={ArrowDown01Icon}
                   className={cn(
                     "size-3.5 transition-transform duration-200",
                     !isStagedOpen && "-rotate-90",
@@ -284,7 +273,7 @@ export function WorkspaceGit() {
                     key={item.path}
                     file={item}
                     actionTooltip="Unstage File"
-                    actionIcon={Minus}
+                    actionIcon={MinusSignIcon}
                     onAction={() => handleUnstage(item.path)}
                     onOpen={() => handleOpenFile(item.path)}
                   />
@@ -306,7 +295,7 @@ export function WorkspaceGit() {
                 <button className="flex items-center gap-1 px-3 py-2 text-[11px] font-medium text-muted-foreground uppercase tracking-wider hover:text-foreground transition-colors flex-1 text-left" />
               }
             >
-              <ChevronDown
+              <HugeiconsIcon icon={ArrowDown01Icon}
                 className={cn(
                   "size-3.5 transition-transform duration-200",
                   !isChangesOpen && "-rotate-90",
@@ -323,7 +312,7 @@ export function WorkspaceGit() {
                 title="Stage All Changes"
                 onClick={handleStageAll}
               >
-                <Plus className="size-3.5" />
+                <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
               </Button>
             )}
           </div>
@@ -340,7 +329,7 @@ export function WorkspaceGit() {
                     key={item.path}
                     file={item}
                     actionTooltip="Stage File"
-                    actionIcon={Plus}
+                    actionIcon={PlusSignIcon}
                     onAction={() => handleStage(item.path)}
                     onOpen={() => handleOpenFile(item.path)}
                   />
@@ -362,7 +351,7 @@ export function WorkspaceGit() {
                 <button className="flex items-center gap-1 px-3 py-3 text-[11px] font-medium text-muted-foreground uppercase tracking-wider hover:text-foreground transition-colors flex-1 text-left" />
               }
             >
-              <ChevronDown
+              <HugeiconsIcon icon={ArrowDown01Icon}
                 className={cn(
                   "size-3.5 transition-transform duration-200",
                   !isGraphOpen && "-rotate-90",
@@ -372,7 +361,7 @@ export function WorkspaceGit() {
             </CollapsibleTrigger>
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-1 text-[10px] text-muted-foreground/70">
-                <GitBranch className="size-2.5" />
+                <HugeiconsIcon icon={GitBranchIcon} className="size-2.5" />
                 <span>{branch || "HEAD"}</span>
               </div>
             </div>
@@ -408,13 +397,13 @@ export function WorkspaceGit() {
 function GitFileRow({
   file,
   actionTooltip,
-  actionIcon: ActionIcon,
+  actionIcon,
   onAction,
   onOpen,
 }: {
   file: GitStatusFile;
   actionTooltip: string;
-  actionIcon: React.ComponentType<{ className?: string }>;
+  actionIcon: any;
   onAction: () => void;
   onOpen: () => void;
 }) {
@@ -440,7 +429,7 @@ function GitFileRow({
           }}
           className="size-5 hidden group-hover:flex items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
         >
-          <ActionIcon className="size-3" />
+          <HugeiconsIcon icon={actionIcon} strokeWidth={2} className="size-3" />
         </button>
 
         <span
@@ -462,7 +451,7 @@ function EmptyRepositoryView({ onInitialize }: { onInitialize: () => void }) {
       <Empty className="border-none max-w-sm mx-auto">
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <GitBranch className="size-5 text-muted-foreground" />
+            <HugeiconsIcon icon={GitBranchIcon} className="size-5 text-muted-foreground" />
           </EmptyMedia>
           <EmptyTitle className="text-sm">No Git repository</EmptyTitle>
           <EmptyDescription className="text-xs text-muted-foreground leading-relaxed">
@@ -481,7 +470,7 @@ function EmptyRepositoryView({ onInitialize }: { onInitialize: () => void }) {
             variant="outline"
             className="w-full h-8 border-border/60 gap-1.5 text-xs font-medium"
           >
-            <Globe className="size-3.5" />
+            <HugeiconsIcon icon={Globe02Icon} className="size-3.5" />
             Publish to GitHub
           </Button>
         </EmptyContent>
@@ -544,7 +533,7 @@ function CommitItem({
           </span>
           {branch && (
             <div className="flex items-center gap-1 rounded-sm bg-primary/10 px-1 py-0.2 border border-primary/20 text-primary">
-              <GitBranch className="size-2.5" />
+              <HugeiconsIcon icon={GitBranchIcon} className="size-2.5" />
               <span className="text-[9px] font-semibold uppercase tracking-tight">
                 {branch}
               </span>
@@ -552,7 +541,7 @@ function CommitItem({
           )}
           {active && (
             <div className="size-3.5 flex items-center justify-center rounded-sm bg-accent text-accent-foreground border border-border">
-              <GitCommit className="size-2.5" />
+              <HugeiconsIcon icon={GitCommitHorizontalIcon} className="size-2.5" />
             </div>
           )}
         </div>
@@ -565,7 +554,7 @@ function CommitItem({
 }
 
 function GitActionIcon({
-  icon: Icon,
+  icon,
   tooltip,
   onClick,
   isLoading,
@@ -584,7 +573,7 @@ function GitActionIcon({
       title={tooltip}
       onClick={onClick}
     >
-      <Icon className={cn("size-3.5", isLoading && "animate-spin")} />
+      <HugeiconsIcon icon={icon} strokeWidth={2} className={cn("size-3.5", isLoading && "animate-spin")} />
     </Button>
   );
 }

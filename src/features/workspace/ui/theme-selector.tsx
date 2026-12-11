@@ -1,12 +1,13 @@
-import { MonitorCog, MoonStar, SunMedium } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ComputerSettingsIcon, Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/shared/providers/theme";
 
 const themeOptions = [
-  { value: "light" as const, label: "Light", icon: SunMedium },
-  { value: "system" as const, label: "System", icon: MonitorCog },
-  { value: "dark" as const, label: "Dark", icon: MoonStar },
+  { value: "light" as const, label: "Light", icon: Sun03Icon },
+  { value: "system" as const, label: "System", icon: ComputerSettingsIcon },
+  { value: "dark" as const, label: "Dark", icon: Moon02Icon },
 ];
 
 export function ThemeSelector() {
@@ -20,7 +21,7 @@ export function ThemeSelector() {
       </div>
 
       <div className="flex gap-0">
-        {themeOptions.map(({ value, label, icon: Icon }) => (
+        {themeOptions.map(({ value, label, icon }) => (
           <Button
             key={value}
             type="button"
@@ -31,7 +32,7 @@ export function ThemeSelector() {
             title={label}
             onClick={() => setTheme(value)}
           >
-            <Icon className="size-4 text-sidebar-foreground" />
+            <HugeiconsIcon icon={icon} strokeWidth={2} className="size-4 text-sidebar-foreground" />
           </Button>
         ))}
       </div>

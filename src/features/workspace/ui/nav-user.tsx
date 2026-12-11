@@ -1,11 +1,5 @@
-import {
-  CreditCard,
-  HelpCircle,
-  LogOut,
-  User,
-  Users,
-  ChevronsUpDown,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CreditCardIcon, HelpCircleIcon, Logout01Icon, UnfoldMoreIcon, UserGroupIcon, UserIcon } from "@hugeicons/core-free-icons";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -49,7 +43,7 @@ export function NavUser({
             {user.email}
           </span>
         </div>
-        <ChevronsUpDown className="ml-auto size-4 text-muted-foreground" />
+        <HugeiconsIcon icon={UnfoldMoreIcon} className="ml-auto size-4 text-muted-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         className="w-56 rounded-lg"
@@ -82,28 +76,28 @@ export function NavUser({
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem className="cursor-pointer">
-            <User className="size-4" />
+            <HugeiconsIcon icon={UserIcon} className="size-4" />
             Profile
           </DropdownMenuItem>
           <DropdownMenuItem className="cursor-pointer">
-            <Users className="size-4" />
+            <HugeiconsIcon icon={UserGroupIcon} className="size-4" />
             Community
           </DropdownMenuItem>
           <DropdownMenuItem className="cursor-pointer">
-            <CreditCard className="size-4" />
+            <HugeiconsIcon icon={CreditCardIcon} className="size-4" />
             Subscription
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem className="cursor-pointer">
-            <HelpCircle className="size-4" />
+            <HugeiconsIcon icon={HelpCircleIcon} className="size-4" />
             Help Center
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem className="cursor-pointer text-destructive focus:text-destructive">
-          <LogOut className="size-4" />
+          <HugeiconsIcon icon={Logout01Icon} className="size-4" />
           Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>

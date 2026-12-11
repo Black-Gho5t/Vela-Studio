@@ -1,18 +1,6 @@
 import * as React from "react";
-import {
-  Search,
-  Settings2,
-  User,
-  FolderKanban,
-  Code2,
-  Palette,
-  Smartphone,
-  Cloud,
-  Check,
-  FolderOpen,
-  Sparkles,
-  ChevronRight,
-} from "lucide-react";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import { ArrowRight01Icon, CloudIcon, FolderKanbanIcon, FolderOpenIcon, PaintBoardIcon, Search01Icon, Settings02Icon, SmartPhone01Icon, SourceCodeIcon, SparklesIcon, Tick02Icon, UserIcon } from "@hugeicons/core-free-icons";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/avatar";
@@ -24,7 +12,7 @@ type SettingsCategory = "account" | "workspace" | "editor" | "appearance" | "flu
 interface CategoryMeta {
   id: SettingsCategory;
   label: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: IconSvgElement;
   description: string;
 }
 
@@ -32,31 +20,31 @@ const CATEGORIES: CategoryMeta[] = [
   {
     id: "account",
     label: "Cuenta",
-    icon: User,
+    icon: UserIcon,
     description: "Perfil de usuario, sincronización y cuentas vinculadas",
   },
   {
     id: "workspace",
     label: "Workspace",
-    icon: FolderKanban,
+    icon: FolderKanbanIcon,
     description: "Configuración del proyecto, inicio y exclusión de archivos",
   },
   {
     id: "editor",
     label: "Editor",
-    icon: Code2,
+    icon: SourceCodeIcon,
     description: "Fuente, tabulación, minimapa y formateo automático",
   },
   {
     id: "appearance",
     label: "Apariencia",
-    icon: Palette,
+    icon: PaintBoardIcon,
     description: "Temas, colores de acento y personalización visual",
   },
   {
     id: "flutter",
     label: "Flutter & Dart",
-    icon: Smartphone,
+    icon: SmartPhone01Icon,
     description: "Ruta del SDK, plataformas y herramientas de desarrollo",
   },
 ];
@@ -174,10 +162,10 @@ export function WorkspaceSettingsTab() {
               onClick={() => setActiveCategory("account")}
               className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             >
-              <Settings2 className="size-3.5 text-primary" />
+              <HugeiconsIcon icon={Settings02Icon} className="size-3.5 text-primary" />
               <span className="font-medium">Configuración</span>
             </button>
-            <ChevronRight className="size-3 text-muted-foreground/50 shrink-0" />
+            <HugeiconsIcon icon={ArrowRight01Icon} className="size-3 text-muted-foreground/50 shrink-0" />
             <span className="font-semibold text-foreground">
               {currentCategory.label}
             </span>
@@ -190,7 +178,7 @@ export function WorkspaceSettingsTab() {
 
         {/* Search bar — full available width */}
         <div className="relative w-full">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
+          <HugeiconsIcon icon={Search01Icon} className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -208,7 +196,6 @@ export function WorkspaceSettingsTab() {
             Categorías
           </div>
           {filteredCategories.map((cat) => {
-            const Icon = cat.icon;
             const isActive = activeCategory === cat.id;
             return (
               <button
@@ -222,7 +209,7 @@ export function WorkspaceSettingsTab() {
                     : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
                 )}
               >
-                <Icon className={cn("size-4 shrink-0", isActive ? "text-primary" : "text-muted-foreground")} />
+                <HugeiconsIcon icon={cat.icon} strokeWidth={2} className={cn("size-4 shrink-0", isActive ? "text-primary" : "text-muted-foreground")} />
                 <span className="truncate">{cat.label}</span>
               </button>
             );
@@ -250,7 +237,7 @@ export function WorkspaceSettingsTab() {
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-foreground truncate">{userName}</span>
                         <span className="inline-flex items-center gap-1 rounded-md bg-primary/15 px-1.5 py-0.5 text-[10px] font-medium text-primary">
-                          <Sparkles className="size-3" />
+                          <HugeiconsIcon icon={SparklesIcon} className="size-3" />
                           Pro
                         </span>
                       </div>
@@ -285,7 +272,7 @@ export function WorkspaceSettingsTab() {
                 {/* Cloud Sync */}
                 <div className="rounded-xl border border-border/70 bg-muted/20 p-5 space-y-3">
                   <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-                    <Cloud className="size-4 text-primary" />
+                    <HugeiconsIcon icon={CloudIcon} className="size-4 text-primary" />
                     <span>Sincronización en la Nube</span>
                   </div>
                   <SettingToggle
@@ -311,7 +298,7 @@ export function WorkspaceSettingsTab() {
                 <div className="rounded-xl border border-border/70 bg-muted/20 p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-                      <FolderKanban className="size-4 text-primary" />
+                      <HugeiconsIcon icon={FolderKanbanIcon} className="size-4 text-primary" />
                       <span>Proyecto Activo</span>
                     </div>
                     <span className="text-[11px] font-mono text-muted-foreground">
@@ -468,7 +455,7 @@ export function WorkspaceSettingsTab() {
                         )}
                       >
                         <span>{t.label}</span>
-                        {theme === t.id && <Check className="size-3.5 text-primary" />}
+                        {theme === t.id && <HugeiconsIcon icon={Tick02Icon} className="size-3.5 text-primary" />}
                       </button>
                     ))}
                   </div>
@@ -495,7 +482,7 @@ export function WorkspaceSettingsTab() {
                         )}
                         title={color.label}
                       >
-                        {accentColor === color.id && <Check className="size-3.5 text-white" />}
+                        {accentColor === color.id && <HugeiconsIcon icon={Tick02Icon} className="size-3.5 text-white" />}
                       </button>
                     ))}
                   </div>
@@ -516,7 +503,7 @@ export function WorkspaceSettingsTab() {
                         className="h-8 text-xs bg-background font-mono flex-1"
                       />
                       <Button variant="outline" size="xs" className="h-8 gap-1.5 px-3 text-xs">
-                        <FolderOpen className="size-3.5" />
+                        <HugeiconsIcon icon={FolderOpenIcon} className="size-3.5" />
                         Examinar
                       </Button>
                     </div>
@@ -539,7 +526,7 @@ export function WorkspaceSettingsTab() {
                           key={platform}
                           className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background px-2.5 py-1 text-xs text-foreground"
                         >
-                          <Check className="size-3 text-primary" />
+                          <HugeiconsIcon icon={Tick02Icon} className="size-3 text-primary" />
                           {platform}
                         </span>
                       ))}

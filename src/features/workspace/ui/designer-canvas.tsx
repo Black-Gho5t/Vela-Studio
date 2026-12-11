@@ -1,10 +1,6 @@
 import * as React from "react";
-import {
-  Plus,
-  Hand,
-  MousePointerClick,
-  Sparkles,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { HandGrabIcon, MousePointerClickIcon, PlusSignIcon, SparklesIcon } from "@hugeicons/core-free-icons";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { DesignerRulers } from "./designer-rulers";
@@ -894,7 +890,7 @@ export function DesignerCanvas({
         {isTarget && (
           <div className="absolute inset-0 z-20 flex items-center justify-center bg-primary/10 border-2 border-dashed border-primary/50 pointer-events-none">
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-background/90 text-primary text-xs font-medium shadow-md">
-              <Plus className="size-3.5 animate-pulse" />
+              <HugeiconsIcon icon={PlusSignIcon} className="size-3.5 animate-pulse" />
               <span>Soltar aquí</span>
             </div>
           </div>
@@ -953,7 +949,7 @@ export function DesignerCanvas({
                     isSelectedEl ? "ring-2 ring-primary ring-offset-1" : "hover:ring-1 hover:ring-primary/60"
                   )}
                 >
-                  <Plus className="size-6" />
+                  <HugeiconsIcon icon={PlusSignIcon} className="size-6" />
                 </button>
               );
             }
@@ -1038,7 +1034,7 @@ export function DesignerCanvas({
                       el.borderRadius === undefined && "rounded-xl"
                     )}
                   >
-                    <MousePointerClick className="size-3.5" />
+                    <HugeiconsIcon icon={MousePointerClickIcon} className="size-3.5" />
                     <span>{el.label || "Botón"}</span>
                   </button>
                 ) : el.type === "text" ? (
@@ -1092,7 +1088,7 @@ export function DesignerCanvas({
                     }}
                     className="size-9 rounded-full bg-primary/10 text-primary flex items-center justify-center shadow-xs pointer-events-none"
                   >
-                    <Sparkles className="size-4" />
+                    <HugeiconsIcon icon={SparklesIcon} className="size-4" />
                   </div>
                 ) : (
                   <div
@@ -1169,7 +1165,7 @@ export function DesignerCanvas({
           {isDragOver && (
             <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-primary/5 border-2 border-dashed border-primary/40 transition-all">
               <div className="flex items-center gap-2 rounded-full border border-primary/30 bg-background/90 px-4 py-2 shadow-2xl backdrop-blur-md">
-                <Plus className="size-4 text-primary animate-pulse" />
+                <HugeiconsIcon icon={PlusSignIcon} className="size-4 text-primary animate-pulse" />
                 <span className="text-xs font-medium text-foreground">
                   Suelta para colocar el marco en esta posición
                 </span>
@@ -1345,7 +1341,7 @@ export function DesignerCanvas({
       {/* Helpful Hint Pill when Space is held */}
       {isSpacePressed && (
         <div className="absolute top-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 rounded-full border border-border/80 bg-background/85 px-3.5 py-1 shadow-lg backdrop-blur-xl">
-          <Hand className="size-3.5 text-primary" />
+          <HugeiconsIcon icon={HandGrabIcon} className="size-3.5 text-primary" />
           <span className="text-xs font-medium text-foreground">
             {isPanning ? "Arrastrando canvas..." : "Modo mano: haz clic y arrastra"}
           </span>

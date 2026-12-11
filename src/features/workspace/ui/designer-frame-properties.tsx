@@ -1,31 +1,6 @@
 import * as React from "react";
-import {
-  AlignHorizontalJustifyStart,
-  AlignHorizontalJustifyCenter,
-  AlignHorizontalJustifyEnd,
-  AlignVerticalJustifyStart,
-  AlignVerticalJustifyCenter,
-  AlignVerticalJustifyEnd,
-  RotateCw,
-  FlipHorizontal,
-  FlipVertical,
-  Plus,
-  Minus,
-  Eye,
-  EyeOff,
-  LayoutTemplate,
-  ScrollText,
-  Layers,
-  MousePointerClick,
-  Lock,
-  Unlock,
-  SlidersHorizontal,
-  Sun,
-  Moon,
-  Monitor,
-  LayoutGrid,
-  ChevronDown,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { AlignBottomIcon, AlignHorizontalCenterIcon, AlignLeftIcon, AlignRightIcon, AlignTopIcon, AlignVerticalCenterIcon, ArrowDown01Icon, ComputerIcon, EyeIcon, EyeOffIcon, FlipHorizontalIcon, FlipVerticalIcon, Layers01Icon, LayoutGridIcon, LayoutTable01Icon, LockIcon, MinusSignIcon, Moon02Icon, MousePointerClickIcon, PlusSignIcon, RotateRight01Icon, Scroll01Icon, SlidersHorizontalIcon, SquareUnlock01Icon, Sun03Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -772,7 +747,7 @@ export function DesignerFrameProperties({
         <div className="p-2.5 rounded-lg border border-primary/40 bg-primary/5 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 min-w-0">
-              <MousePointerClick className="size-3.5 text-primary shrink-0" />
+              <HugeiconsIcon icon={MousePointerClickIcon} className="size-3.5 text-primary shrink-0" />
               <span className="text-xs font-semibold text-foreground truncate">
                 {selectedElement.name}
               </span>
@@ -794,7 +769,7 @@ export function DesignerFrameProperties({
                   selectedElement.isVisible === false && "text-destructive"
                 )}
               >
-                {selectedElement.isVisible === false ? <EyeOff className="size-3" /> : <Eye className="size-3" />}
+                {selectedElement.isVisible === false ? <HugeiconsIcon icon={EyeOffIcon} className="size-3" /> : <HugeiconsIcon icon={EyeIcon} className="size-3" />}
               </button>
               <button
                 type="button"
@@ -812,7 +787,7 @@ export function DesignerFrameProperties({
                   selectedElement.isLocked && "text-amber-500"
                 )}
               >
-                {selectedElement.isLocked ? <Lock className="size-3" /> : <Unlock className="size-3" />}
+                {selectedElement.isLocked ? <HugeiconsIcon icon={LockIcon} className="size-3" /> : <HugeiconsIcon icon={SquareUnlock01Icon} className="size-3" />}
               </button>
               <button
                 type="button"
@@ -1190,7 +1165,7 @@ export function DesignerFrameProperties({
                     onClick={() => alignHorizontal("left")}
                     className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                   >
-                    <AlignHorizontalJustifyStart className="size-3.5" />
+                    <HugeiconsIcon icon={AlignLeftIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -1205,7 +1180,7 @@ export function DesignerFrameProperties({
                     onClick={() => alignHorizontal("center")}
                     className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                   >
-                    <AlignHorizontalJustifyCenter className="size-3.5" />
+                    <HugeiconsIcon icon={AlignHorizontalCenterIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -1220,7 +1195,7 @@ export function DesignerFrameProperties({
                     onClick={() => alignHorizontal("right")}
                     className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                   >
-                    <AlignHorizontalJustifyEnd className="size-3.5" />
+                    <HugeiconsIcon icon={AlignRightIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -1239,7 +1214,7 @@ export function DesignerFrameProperties({
                     onClick={() => alignVertical("top")}
                     className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                   >
-                    <AlignVerticalJustifyStart className="size-3.5" />
+                    <HugeiconsIcon icon={AlignTopIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -1254,7 +1229,7 @@ export function DesignerFrameProperties({
                     onClick={() => alignVertical("center")}
                     className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                   >
-                    <AlignVerticalJustifyCenter className="size-3.5" />
+                    <HugeiconsIcon icon={AlignVerticalCenterIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -1269,7 +1244,7 @@ export function DesignerFrameProperties({
                     onClick={() => alignVertical("bottom")}
                     className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                   >
-                    <AlignVerticalJustifyEnd className="size-3.5" />
+                    <HugeiconsIcon icon={AlignBottomIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -1318,7 +1293,7 @@ export function DesignerFrameProperties({
         {/* Rotación y giros */}
         <div className="flex items-center gap-2">
           <div className="flex-1 flex items-center h-7 px-2 rounded-md border border-sidebar-border bg-background/50 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/20 transition-all">
-            <RotateCw className="size-3 text-muted-foreground mr-1.5 shrink-0" />
+            <HugeiconsIcon icon={RotateRight01Icon} className="size-3 text-muted-foreground mr-1.5 shrink-0" />
             <input
               type="number"
               value={rotInput}
@@ -1341,7 +1316,7 @@ export function DesignerFrameProperties({
                     onClick={handleRotate90}
                     className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                   >
-                    <RotateCw className="size-3.5" />
+                    <HugeiconsIcon icon={RotateRight01Icon} className="size-3.5" />
                   </button>
                 }
               />
@@ -1361,7 +1336,7 @@ export function DesignerFrameProperties({
                         : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95"
                     )}
                   >
-                    <FlipHorizontal className="size-3.5" />
+                    <HugeiconsIcon icon={FlipHorizontalIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -1381,7 +1356,7 @@ export function DesignerFrameProperties({
                         : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95"
                     )}
                   >
-                    <FlipVertical className="size-3.5" />
+                    <HugeiconsIcon icon={FlipVerticalIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -1651,7 +1626,7 @@ export function DesignerFrameProperties({
                     title={frame.spacingMode === "spaceBetween" ? "Cambiar a Empaquetado" : "Cambiar a Separar (Auto)"}
                     className="text-muted-foreground hover:text-foreground p-0.5 rounded transition-colors"
                   >
-                    <ChevronDown className="size-3" />
+                    <HugeiconsIcon icon={ArrowDown01Icon} className="size-3" />
                   </button>
                 </div>
                 <span className="text-[9px] text-muted-foreground/60 w-full text-left font-mono mt-0.5">
@@ -1675,7 +1650,7 @@ export function DesignerFrameProperties({
                           : "border-sidebar-border bg-sidebar-accent/30 text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
                       )}
                     >
-                      <SlidersHorizontal className="size-3.5" />
+                      <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-3.5" />
                     </button>
                   }
                 />
@@ -1843,7 +1818,7 @@ export function DesignerFrameProperties({
                         : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50"
                     )}
                   >
-                    <LayoutTemplate className="size-3.5" />
+                    <HugeiconsIcon icon={LayoutTable01Icon} className="size-3.5" />
                     <span className="text-[10px] leading-none">Scaffold</span>
                   </button>
                 }
@@ -1867,7 +1842,7 @@ export function DesignerFrameProperties({
                         : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50"
                     )}
                   >
-                    <ScrollText className="size-3.5" />
+                    <HugeiconsIcon icon={Scroll01Icon} className="size-3.5" />
                     <span className="text-[10px] leading-none">Scrollable</span>
                   </button>
                 }
@@ -1891,7 +1866,7 @@ export function DesignerFrameProperties({
                         : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50"
                     )}
                   >
-                    <Layers className="size-3.5" />
+                    <HugeiconsIcon icon={Layers01Icon} className="size-3.5" />
                     <span className="text-[10px] leading-none">Stack</span>
                   </button>
                 }
@@ -1976,7 +1951,7 @@ export function DesignerFrameProperties({
                         : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50"
                     )}
                   >
-                    <Monitor className="size-3.5" />
+                    <HugeiconsIcon icon={ComputerIcon} className="size-3.5" />
                     <span className="text-[10px] leading-none">Auto</span>
                   </button>
                 }
@@ -2004,7 +1979,7 @@ export function DesignerFrameProperties({
                         : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50"
                     )}
                   >
-                    <Sun className="size-3.5" />
+                    <HugeiconsIcon icon={Sun03Icon} className="size-3.5" />
                     <span className="text-[10px] leading-none">Claro</span>
                   </button>
                 }
@@ -2032,7 +2007,7 @@ export function DesignerFrameProperties({
                         : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50"
                     )}
                   >
-                    <Moon className="size-3.5" />
+                    <HugeiconsIcon icon={Moon02Icon} className="size-3.5" />
                     <span className="text-[10px] leading-none">Oscuro</span>
                   </button>
                 }
@@ -2078,7 +2053,7 @@ export function DesignerFrameProperties({
                     onClick={handleAddFill}
                     className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                   >
-                    <Plus className="size-3.5" />
+                    <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -2199,9 +2174,9 @@ export function DesignerFrameProperties({
                     className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all shrink-0"
                   >
                     {frame.fillVisible !== false ? (
-                      <Eye className="size-3.5" />
+                      <HugeiconsIcon icon={EyeIcon} className="size-3.5" />
                     ) : (
-                      <EyeOff className="size-3.5 text-muted-foreground/60" />
+                      <HugeiconsIcon icon={EyeOffIcon} className="size-3.5 text-muted-foreground/60" />
                     )}
                   </button>
                 }
@@ -2220,7 +2195,7 @@ export function DesignerFrameProperties({
                     onClick={handleRemoveFill}
                     className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all shrink-0"
                   >
-                    <Minus className="size-3.5" />
+                    <HugeiconsIcon icon={MinusSignIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -2246,7 +2221,7 @@ export function DesignerFrameProperties({
                   onClick={handleAddStroke}
                   className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                 >
-                  <Plus className="size-3.5" />
+                  <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
                 </button>
               }
             />
@@ -2310,9 +2285,9 @@ export function DesignerFrameProperties({
                     className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all shrink-0"
                   >
                     {frame.stroke.visible ? (
-                      <Eye className="size-3.5" />
+                      <HugeiconsIcon icon={EyeIcon} className="size-3.5" />
                     ) : (
-                      <EyeOff className="size-3.5 text-muted-foreground/60" />
+                      <HugeiconsIcon icon={EyeOffIcon} className="size-3.5 text-muted-foreground/60" />
                     )}
                   </button>
                 }
@@ -2330,7 +2305,7 @@ export function DesignerFrameProperties({
                     onClick={handleRemoveStroke}
                     className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all shrink-0"
                   >
-                    <Minus className="size-3.5" />
+                    <HugeiconsIcon icon={MinusSignIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -2352,7 +2327,7 @@ export function DesignerFrameProperties({
                   onClick={handleAddEffect}
                   className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                 >
-                  <Plus className="size-3.5" />
+                  <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
                 </button>
               }
             />
@@ -2402,9 +2377,9 @@ export function DesignerFrameProperties({
                         className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all shrink-0"
                       >
                         {effect.visible ? (
-                          <Eye className="size-3.5" />
+                          <HugeiconsIcon icon={EyeIcon} className="size-3.5" />
                         ) : (
-                          <EyeOff className="size-3.5 text-muted-foreground/60" />
+                          <HugeiconsIcon icon={EyeOffIcon} className="size-3.5 text-muted-foreground/60" />
                         )}
                       </button>
                     }
@@ -2422,7 +2397,7 @@ export function DesignerFrameProperties({
                         onClick={() => handleRemoveEffect(effect.id)}
                         className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all shrink-0"
                       >
-                        <Minus className="size-3.5" />
+                        <HugeiconsIcon icon={MinusSignIcon} className="size-3.5" />
                       </button>
                     }
                   />
@@ -2515,7 +2490,7 @@ export function DesignerFrameProperties({
                     onClick={handleAddLayoutGrid}
                     className="flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all"
                   >
-                    <Plus className="size-3.5" />
+                    <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
                   </button>
                 }
               />
@@ -2528,7 +2503,7 @@ export function DesignerFrameProperties({
           <div className="flex items-center gap-1.5">
             <div className="flex-1 flex items-center justify-between h-8 px-2 rounded-lg border border-sidebar-border bg-sidebar-accent/30 transition-all min-w-0">
               <div className="flex items-center gap-2 min-w-0">
-                <LayoutGrid className="size-3.5 text-muted-foreground shrink-0" />
+                <HugeiconsIcon icon={LayoutGridIcon} className="size-3.5 text-muted-foreground shrink-0" />
                 <select
                   value={frame.layoutGrid.type}
                   onChange={(e) => {
@@ -2570,9 +2545,9 @@ export function DesignerFrameProperties({
                     className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all shrink-0"
                   >
                     {frame.layoutGrid.visible ? (
-                      <Eye className="size-3.5" />
+                      <HugeiconsIcon icon={EyeIcon} className="size-3.5" />
                     ) : (
-                      <EyeOff className="size-3.5 text-muted-foreground/60" />
+                      <HugeiconsIcon icon={EyeOffIcon} className="size-3.5 text-muted-foreground/60" />
                     )}
                   </button>
                 }
@@ -2590,7 +2565,7 @@ export function DesignerFrameProperties({
                     onClick={handleRemoveLayoutGrid}
                     className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-sidebar-accent hover:text-foreground active:scale-95 transition-all shrink-0"
                   >
-                    <Minus className="size-3.5" />
+                    <HugeiconsIcon icon={MinusSignIcon} className="size-3.5" />
                   </button>
                 }
               />

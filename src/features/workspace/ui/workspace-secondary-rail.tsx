@@ -1,9 +1,5 @@
-import {
-  Bell,
-  Layers,
-  Smartphone,
-  MonitorSmartphone,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Layers01Icon, MonitorSmartphoneIcon, Notification01Icon, SmartPhone01Icon } from "@hugeicons/core-free-icons";
 
 import {
   Tooltip,
@@ -33,28 +29,28 @@ export function WorkspaceSecondaryRail({
     {
       id: "notifications" as const,
       label: "Notifications",
-      icon: Bell,
+      icon: Notification01Icon,
     },
     {
       id: "gradle" as const,
       label: "Gradle",
-      icon: Layers,
+      icon: Layers01Icon,
     },
     {
       id: "device-manager" as const,
       label: "Device Manager",
-      icon: Smartphone,
+      icon: SmartPhone01Icon,
     },
     {
       id: "running-devices" as const,
       label: "Running Devices",
-      icon: MonitorSmartphone,
+      icon: MonitorSmartphoneIcon,
     },
   ] as const;
 
   return (
     <div className="flex h-full w-9 shrink-0 flex-col items-center justify-start bg-background py-3 px-1 gap-1 select-none">
-      {navigationItems.map(({ id, label, icon: Icon }) => {
+      {navigationItems.map(({ id, label, icon }) => {
         const isActive = Boolean(isOpen && activeView === id);
         return (
           <Tooltip key={id}>
@@ -76,7 +72,9 @@ export function WorkspaceSecondaryRail({
                 />
               }
             >
-              <Icon
+              <HugeiconsIcon
+                icon={icon}
+                strokeWidth={2}
                 className={cn(
                   "size-[15px] transition-transform duration-150",
                   isActive

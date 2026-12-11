@@ -1,16 +1,6 @@
 import * as React from "react";
-import {
-  Zap,
-  RotateCw,
-  Square,
-  Trash2,
-  Copy,
-  Check,
-  ArrowDownCircle,
-  Play,
-  Loader2,
-  Terminal,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { CircleArrowDown01Icon, Copy01Icon, Delete02Icon, FlashIcon, Loading03Icon, PlayIcon, RotateRight01Icon, SquareIcon, TerminalIcon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { useWorkspaceStore } from "../model/workspace.store";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
@@ -113,7 +103,7 @@ export function WorkspaceOutputLogs() {
                 />
               }
             >
-              <Zap className="size-3.5 fill-current mr-1" />
+              <HugeiconsIcon icon={FlashIcon} className="size-3.5 fill-current mr-1" />
               <span className="text-[11px] font-medium hidden md:inline">Reload</span>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6}>
@@ -134,7 +124,7 @@ export function WorkspaceOutputLogs() {
                 />
               }
             >
-              <RotateCw className="size-3.5 mr-1" />
+              <HugeiconsIcon icon={RotateRight01Icon} className="size-3.5 mr-1" />
               <span className="text-[11px] font-medium hidden md:inline">Restart</span>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6}>
@@ -155,7 +145,7 @@ export function WorkspaceOutputLogs() {
                   />
                 }
               >
-                <Square className="size-3.5 fill-current mr-1" />
+                <HugeiconsIcon icon={SquareIcon} className="size-3.5 fill-current mr-1" />
                 <span className="text-[11px] font-medium hidden md:inline">Detener</span>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={6}>
@@ -174,7 +164,7 @@ export function WorkspaceOutputLogs() {
                   />
                 }
               >
-                <Play className="size-3.5 fill-current mr-1" />
+                <HugeiconsIcon icon={PlayIcon} className="size-3.5 fill-current mr-1" />
                 <span className="text-[11px] font-medium hidden md:inline">Ejecutar</span>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={6}>
@@ -202,7 +192,7 @@ export function WorkspaceOutputLogs() {
                 />
               }
             >
-              <ArrowDownCircle className="size-3.5" />
+              <HugeiconsIcon icon={CircleArrowDown01Icon} className="size-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6}>
               {autoScroll ? "Desactivar auto-scroll" : "Activar auto-scroll"}
@@ -222,7 +212,7 @@ export function WorkspaceOutputLogs() {
                 />
               }
             >
-              {copied ? <Check className="size-3.5 text-emerald-500" /> : <Copy className="size-3.5" />}
+              {copied ? <HugeiconsIcon icon={Tick02Icon} className="size-3.5 text-emerald-500" /> : <HugeiconsIcon icon={Copy01Icon} className="size-3.5" />}
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6}>
               Copiar todos los registros
@@ -242,7 +232,7 @@ export function WorkspaceOutputLogs() {
                 />
               }
             >
-              <Trash2 className="size-3.5" />
+              <HugeiconsIcon icon={Delete02Icon} className="size-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6}>
               Limpiar registros de salida
@@ -269,7 +259,7 @@ export function WorkspaceOutputLogs() {
       {/* ── Compiling Banner ── */}
       {isAppLaunching && (
         <div className="bg-amber-500/10 border-b border-amber-500/20 px-3 py-1 flex items-center gap-2 text-[11px] text-amber-400 shrink-0">
-          <Loader2 className="size-3 animate-spin shrink-0" />
+          <HugeiconsIcon icon={Loading03Icon} className="size-3 animate-spin shrink-0" />
           <span>Compilando y preparando aplicación para {deviceName}...</span>
         </div>
       )}
@@ -281,7 +271,7 @@ export function WorkspaceOutputLogs() {
       >
         {executionLogs.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center p-6 gap-2 select-none">
-            <Terminal className="size-7 text-muted-foreground/30" />
+            <HugeiconsIcon icon={TerminalIcon} className="size-7 text-muted-foreground/30" />
             <span className="text-xs font-medium text-foreground">
               Sin registros de ejecución
             </span>
@@ -294,7 +284,7 @@ export function WorkspaceOutputLogs() {
               variant="outline"
               className="mt-2 h-7 text-xs gap-1.5 cursor-pointer text-emerald-500 hover:text-emerald-400 hover:bg-emerald-500/10"
             >
-              <Play className="size-3 fill-current" />
+              <HugeiconsIcon icon={PlayIcon} className="size-3 fill-current" />
               <span>Ejecutar app ahora</span>
             </Button>
           </div>

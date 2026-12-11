@@ -1,15 +1,6 @@
 import * as React from "react";
-import {
-  FolderOpen,
-  FileCode2,
-  GitBranch,
-  Layout,
-  Clock,
-  ChevronRight,
-  Code2,
-  Search,
-  Smartphone,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowRight01Icon, Clock01Icon, FileScriptIcon, FolderOpenIcon, GitBranchIcon, Layout01Icon, Search01Icon, SmartPhone01Icon, SourceCodeIcon } from "@hugeicons/core-free-icons";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { useWorkspaceStore } from "../model/workspace.store";
 import { Kbd } from "@/components/ui/kbd";
@@ -97,7 +88,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
       id: "new-project",
       title: "Nuevo proyecto Flutter",
       description: "Asistente para crear un nuevo proyecto o app Flutter",
-      icon: Smartphone,
+      icon: SmartPhone01Icon,
       badge: "Wizard",
       color: "text-primary bg-primary/10 border-primary/20",
       action: () => useWorkspaceStore.getState().setFlutterWizardOpen(true),
@@ -106,7 +97,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
       id: "open",
       title: "Abrir carpeta",
       description: "Abrir un proyecto Flutter existente desde el disco",
-      icon: FolderOpen,
+      icon: FolderOpenIcon,
       shortcut: "⌘O",
       color: "text-amber-500 bg-amber-500/10 border-amber-500/20",
       action: handleOpenFolder,
@@ -115,7 +106,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
       id: "new-file",
       title: "Nuevo archivo",
       description: "Crear un nuevo archivo Dart con estructura básica",
-      icon: FileCode2,
+      icon: FileScriptIcon,
       shortcut: "⌘N",
       color: "text-sky-500 bg-sky-500/10 border-sky-500/20",
       action: handleNewFile,
@@ -124,7 +115,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
       id: "designer",
       title: "Modo Diseñador",
       description: "Editor visual de widgets Flutter con sincronización AST",
-      icon: Layout,
+      icon: Layout01Icon,
       badge: "Visual",
       color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
       action: () => setWorkspaceMode("designer"),
@@ -133,7 +124,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
       id: "clone",
       title: "Clonar repositorio",
       description: "Clonar desde GitHub, GitLab o una URL de repositorio",
-      icon: GitBranch,
+      icon: GitBranchIcon,
       badge: "Git",
       color: "text-purple-500 bg-purple-500/10 border-purple-500/20",
       action: () => onSwitchView?.("git"),
@@ -176,7 +167,6 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {quickActions.map((action) => {
-              const Icon = action.icon;
               return (
                 <button
                   key={action.id}
@@ -191,7 +181,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
                         action.color
                       )}
                     >
-                      <Icon className="size-4" />
+                      <HugeiconsIcon icon={action.icon} strokeWidth={2} className="size-4" />
                     </div>
                     {action.shortcut ? (
                       <Kbd className="text-[10px] font-mono px-1 py-0.5 opacity-70 group-hover:opacity-100 transition-opacity">
@@ -206,7 +196,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
                   <div>
                     <h3 className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors flex items-center justify-between">
                       <span>{action.title}</span>
-                      <ChevronRight className="size-3 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                      <HugeiconsIcon icon={ArrowRight01Icon} className="size-3 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                     </h3>
                     <p className="text-[11px] text-muted-foreground mt-1 leading-snug line-clamp-2">
                       {action.description}
@@ -222,7 +212,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
         <div className="w-full flex-1 flex flex-col mb-8">
           <div className="flex items-center justify-between mb-3 px-0.5">
             <div className="flex items-center gap-2">
-              <Clock className="size-3.5 text-muted-foreground" />
+              <HugeiconsIcon icon={Clock01Icon} className="size-3.5 text-muted-foreground" />
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground/80">
                 Proyectos recientes
               </h2>
@@ -235,7 +225,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
 
             {recentProjects.length > 3 && (
               <div className="relative w-44">
-                <Search className="absolute left-2 top-1/2 -translate-y-1/2 size-3 text-muted-foreground/60" />
+                <HugeiconsIcon icon={Search01Icon} className="absolute left-2 top-1/2 -translate-y-1/2 size-3 text-muted-foreground/60" />
                 <input
                   type="text"
                   placeholder="Filtrar..."
@@ -258,7 +248,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
                 >
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div className="flex size-7 items-center justify-center rounded-lg bg-muted text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors shrink-0">
-                      <Code2 className="size-3.5" />
+                      <HugeiconsIcon icon={SourceCodeIcon} className="size-3.5" />
                     </div>
                     <div className="flex flex-col min-w-0 flex-1">
                       <div className="flex items-center gap-2">
@@ -280,7 +270,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
                     <span className="text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity hidden sm:inline">
                       Abrir
                     </span>
-                    <ChevronRight className="size-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </button>
               ))
@@ -290,7 +280,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center p-8 text-center">
-                <FolderOpen className="size-8 text-muted-foreground/40 mb-2" />
+                <HugeiconsIcon icon={FolderOpenIcon} className="size-8 text-muted-foreground/40 mb-2" />
                 <p className="text-xs font-medium text-foreground">
                   Aún no hay proyectos recientes
                 </p>
@@ -302,7 +292,7 @@ export function WorkspaceWelcomeTab({ onSwitchView }: WorkspaceWelcomeTabProps) 
                   onClick={handleOpenFolder}
                   className="mt-3.5 flex items-center gap-1.5 text-xs font-medium text-primary hover:underline cursor-pointer"
                 >
-                  <FolderOpen className="size-3.5" />
+                  <HugeiconsIcon icon={FolderOpenIcon} className="size-3.5" />
                   <span>Abrir carpeta local</span>
                 </button>
               </div>

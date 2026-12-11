@@ -1,35 +1,13 @@
 import * as React from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { ResizableSidebar } from "@/components/ui/ide-resizable";
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
-import { WorkspaceOverview } from "./workspace-overview";
-import { WorkspacePrimaryRail } from "./workspace-primary-rail";
-import { WorkspaceSidebar } from "./workspace-sidebar";
 import { WorkspaceTitlebar } from "./workspace-titlebar";
-import { WorkspaceSecondaryRail, type SecondaryRailView } from "./workspace-secondary-rail";
-import { WorkspaceTerminal } from "./workspace-terminal";
 import { WorkspaceStatusbar } from "./workspace-statusbar";
-import { WorkspaceNotifications } from "./workspace-notifications";
 import { WorkspaceFlutterWizard } from "./workspace-flutter-wizard";
-import {
-  Layers,
-  PanelLeft,
-  Frame,
-  SlidersHorizontal,
-  Smartphone,
-  X,
-  Trash2,
-  Plus,
-  Terminal as TerminalIcon,
-  CheckCircle2,
-  Bug,
-  FileText,
-  ChevronDown,
-  Play,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowDown01Icon, FrameIcon, Layers01Icon, PanelLeftIcon, PlayIcon, SlidersHorizontalIcon, SmartPhone01Icon } from "@hugeicons/core-free-icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,7 +15,6 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { DesignerSidebar } from "./designer-sidebar";
 import { DesignerCanvas, type CanvasDeviceFrame, type CanvasWidgetElement } from "./designer-canvas";
 import { type DesignerTool } from "./designer-dock";
@@ -47,7 +24,6 @@ import { createFlutterFileForFrame, debouncedSyncFrameToFile, syncFrameToFile } 
 import { parseDartCodeToFrameElements } from "../model/code-to-canvas-sync";
 import { VelaSetupScreen } from "./vela-setup";
 import { useWorkspaceStore, setupFlutterDaemonListener } from "../model/workspace.store";
-import { WorkspaceOutputLogs } from "./workspace-output-logs";
 
 // Helper to verify if a Dart file represents a UI screen/widget (excludes themes, colors, models, services)
 function isFlutterScreenFile(fileName?: string, filePath?: string, content?: string): boolean {
@@ -95,22 +71,8 @@ export function WorkspaceShell() {
   const setFlutterWizardOpen = useWorkspaceStore((state) => state.setFlutterWizardOpen);
   const bottomPanel = useWorkspaceStore((state) => state.bottomPanelOpen);
   const setBottomPanel = useWorkspaceStore((state) => state.setBottomPanelOpen);
-  const activeBottomTab = useWorkspaceStore((state) => state.activeBottomTab);
-  const setActiveBottomTab = useWorkspaceStore((state) => state.setActiveBottomTab);
-  const isAppRunning = useWorkspaceStore((state) => state.isAppRunning);
-  const isAppLaunching = useWorkspaceStore((state) => state.isAppLaunching);
 
   const [gitBranch, setGitBranch] = React.useState<string | undefined>(undefined);
-  const [activeSecondaryView, setActiveSecondaryView] = React.useState<SecondaryRailView>("notifications");
-
-  const handleSecondaryViewChange = (view: SecondaryRailView) => {
-    if (activeSecondaryView === view && rightPanel) {
-      setRightPanel(false);
-    } else {
-      setActiveSecondaryView(view);
-      setRightPanel(true);
-    }
-  };
 
   React.useEffect(() => {
     if (!projectPath) {
@@ -165,7 +127,6 @@ export function WorkspaceShell() {
     return null;
   }, [projectName, projectPath]);
 
-  const [activeView, setActiveView] = React.useState<"explorer" | "search" | "git">("explorer");
   const [leftPanel, setLeftPanel] = React.useState(true);
   const [rightPanel, setRightPanel] = React.useState(false);
   const [designerSidebarOpen, setDesignerSidebarOpen] = React.useState(true);
@@ -494,15 +455,6 @@ export function WorkspaceShell() {
     }
   }, [workspaceMode, selectedFrameId, designerFrames]);
 
-  const handleViewChange = (view: "explorer" | "search" | "git") => {
-    if (activeView === view && leftPanel) {
-      setLeftPanel(false);
-    } else {
-      setActiveView(view);
-      setLeftPanel(true);
-    }
-  };
-
   const currentLeftPanel =
     workspaceMode === "designer" ? !designerSidebarsMinimized && designerSidebarOpen : leftPanel;
   const handleToggleLeft = () => {
@@ -556,258 +508,6 @@ export function WorkspaceShell() {
           onToggleRight={handleToggleRight}
           mode={workspaceMode}
         />
-
-        {/* Editor Workspace removed — Designer only */}
-        {false && (
-        <div
-          className={cn(
-            "flex flex-1 min-h-0 w-full overflow-hidden",
-            workspaceMode !== "editor" && "hidden"
-          )}
-        >
-          {/* Activity bar — always visible */}
-          <WorkspacePrimaryRail 
-            activeView={activeView}
-            onViewChange={handleViewChange}
-          />
-
-          {/* File tree */}
-          {leftPanel && (
-            <ResizableSidebar id="sidebar" side="left" defaultWidth={260}>
-              <WorkspaceSidebar open={leftPanel} activeView={activeView} />
-            </ResizableSidebar>
-          )}
-
-          {/* Main area: editor + panels */}
-          <div className="flex flex-col flex-1 min-w-0 min-h-0 bg-background overflow-hidden">
-
-          <ResizablePanelGroup orientation="vertical" className="flex-1 min-h-0">
-            <ResizablePanel id="editor" defaultSize="72" minSize="20" className="flex h-full min-h-0 min-w-0 overflow-hidden">
-              <div className="flex flex-1 min-h-0 min-w-0 overflow-hidden">
-                <div className="flex flex-1 min-w-0 min-h-0 h-full overflow-hidden">
-                  <WorkspaceOverview onSwitchView={handleViewChange} />
-                </div>
-                
-                {rightPanel && (
-                  <ResizableSidebar id="right-panel" side="right" defaultWidth={300}>
-                    <div className="flex flex-col h-full bg-background overflow-hidden">
-                      {activeSecondaryView === "notifications" ? (
-                        <WorkspaceNotifications onClose={() => setRightPanel(false)} />
-                      ) : activeSecondaryView === "device-manager" ? (
-                        <div className="flex flex-col h-full select-none">
-                          <div className="flex h-9 items-center justify-between px-3 shrink-0">
-                            <span className="text-[11px] font-semibold text-foreground">
-                              Device Manager
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setRightPanel(false)}
-                              className="size-6 flex items-center justify-center rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
-                              aria-label="Cerrar panel"
-                            >
-                              <X className="size-3.5" />
-                            </button>
-                          </div>
-                          <div className="flex flex-1 items-center justify-center p-4 text-center text-xs text-muted-foreground">
-                            Gestor de dispositivos físicos y emuladores.
-                          </div>
-                        </div>
-                      ) : activeSecondaryView === "running-devices" ? (
-                        <div className="flex flex-col h-full select-none">
-                          <div className="flex h-9 items-center justify-between px-3 shrink-0">
-                            <span className="text-[11px] font-semibold text-foreground">
-                              Running Devices
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setRightPanel(false)}
-                              className="size-6 flex items-center justify-center rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
-                              aria-label="Cerrar panel"
-                            >
-                              <X className="size-3.5" />
-                            </button>
-                          </div>
-                          <div className="flex flex-1 items-center justify-center p-4 text-center text-xs text-muted-foreground">
-                            No hay dispositivos en ejecución actualmente.
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="flex flex-col h-full select-none">
-                          <div className="flex h-9 items-center justify-between px-3 shrink-0">
-                            <span className="text-[11px] font-semibold text-foreground">
-                              Gradle & Dependencies
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setRightPanel(false)}
-                              className="size-6 flex items-center justify-center rounded hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
-                              aria-label="Cerrar panel"
-                            >
-                              <X className="size-3.5" />
-                            </button>
-                          </div>
-                          <div className="flex flex-1 items-center justify-center p-4 text-center text-xs text-muted-foreground">
-                            Tareas de Gradle y dependencias del proyecto.
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </ResizableSidebar>
-                )}
-              </div>
-            </ResizablePanel>
-
-            {/* Bottom panel */}
-            {bottomPanel && (
-              <>
-                <ResizableHandle withHandle />
-                <ResizablePanel id="bottom-panel" defaultSize="28" minSize="10" className="flex flex-col h-full min-h-0 overflow-hidden bg-background px-2 pb-2">
-                  <div className="flex flex-col h-full w-full rounded-xl border border-border/80 bg-card text-card-foreground overflow-hidden shadow-xs isolate">
-                    {/* Clean Panel Header */}
-                    <div className="flex h-8 items-center justify-between px-3 shrink-0 select-none bg-transparent pt-1">
-                      {/* Left: Tab options */}
-                      <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-                        {[
-                          { id: "TERMINAL" as const, label: "Terminal", icon: TerminalIcon },
-                          { id: "PROBLEMS" as const, label: "Problems", count: 0 },
-                          { id: "OUTPUT" as const, label: "Output", icon: FileText },
-                          { id: "DEBUG CONSOLE" as const, label: "Debug Console", icon: Bug },
-                        ].map((tab) => {
-                          const isActive = tab.id === activeBottomTab;
-                          return (
-                            <button
-                              key={tab.id}
-                              type="button"
-                              onClick={() => setActiveBottomTab(tab.id)}
-                              className={cn(
-                                "flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-ring",
-                                isActive
-                                  ? "bg-muted/50 text-foreground shadow-2xs"
-                                  : "text-muted-foreground hover:text-foreground hover:bg-muted/30"
-                              )}
-                            >
-                              {tab.icon && (
-                                <tab.icon className={cn("size-3", isActive ? "text-primary" : "opacity-60")} />
-                              )}
-                              <span>{tab.label}</span>
-                              {tab.id === "OUTPUT" && (isAppRunning || isAppLaunching) && (
-                                <span
-                                  className={cn(
-                                    "size-1.5 rounded-full shrink-0",
-                                    isAppRunning ? "bg-emerald-500 animate-pulse" : "bg-amber-500 animate-pulse"
-                                  )}
-                                />
-                              )}
-                              {typeof tab.count === "number" && (
-                                <span
-                                  className={cn(
-                                    "px-1.5 py-0.2 rounded-full text-[10px] font-mono leading-tight",
-                                    isActive
-                                      ? "bg-background/80 text-foreground"
-                                      : "bg-muted/60 text-muted-foreground"
-                                  )}
-                                >
-                                  {tab.count}
-                                </span>
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {/* Right: Actions */}
-                      <div className="flex items-center gap-0.5 shrink-0 text-muted-foreground">
-                        {activeBottomTab === "TERMINAL" && (
-                          <>
-                            <Tooltip>
-                              <TooltipTrigger
-                                render={
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      invoke("write_terminal", { data: "\x0c" }).catch(console.error);
-                                    }}
-                                    className="flex size-6 items-center justify-center rounded-md hover:bg-muted/60 hover:text-foreground transition-colors cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                                    aria-label="Limpiar terminal"
-                                  />
-                                }
-                              >
-                                <Trash2 className="size-3.5" />
-                              </TooltipTrigger>
-                              <TooltipContent side="top" sideOffset={6}>Limpiar terminal</TooltipContent>
-                            </Tooltip>
-
-                            <Tooltip>
-                              <TooltipTrigger
-                                render={
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      invoke("write_terminal", { data: "\n" }).catch(console.error);
-                                    }}
-                                    className="flex size-6 items-center justify-center rounded-md hover:bg-muted/60 hover:text-foreground transition-colors cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                                    aria-label="Nueva sesión"
-                                  />
-                                }
-                              >
-                                <Plus className="size-3.5" />
-                              </TooltipTrigger>
-                              <TooltipContent side="top" sideOffset={6}>Nueva sesión</TooltipContent>
-                            </Tooltip>
-                          </>
-                        )}
-
-                        <Tooltip>
-                          <TooltipTrigger
-                            render={
-                              <button
-                                type="button"
-                                onClick={() => setBottomPanel(false)}
-                                className="flex size-6 items-center justify-center rounded-md hover:bg-muted/60 hover:text-foreground transition-colors cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                                aria-label="Cerrar panel"
-                              />
-                            }
-                          >
-                            <X className="size-3.5" />
-                          </TooltipTrigger>
-                          <TooltipContent side="top" sideOffset={6}>Cerrar panel</TooltipContent>
-                        </Tooltip>
-                      </div>
-                    </div>
-
-                    {/* Panel Body */}
-                    <div className="flex-1 min-h-0 h-full w-full">
-                      {activeBottomTab === "PROBLEMS" && (
-                        <div className="flex flex-col items-center justify-center h-full text-center p-6 gap-2 select-none">
-                          <CheckCircle2 className="size-6 text-muted-foreground/40" />
-                          <span className="text-xs font-medium text-foreground">Sin problemas</span>
-                          <span className="text-[11px] text-muted-foreground/60 max-w-xs">
-                            No se han detectado errores ni advertencias en el espacio de trabajo.
-                          </span>
-                        </div>
-                      )}
-                      {(activeBottomTab === "OUTPUT" || activeBottomTab === "DEBUG CONSOLE") && (
-                        <WorkspaceOutputLogs />
-                      )}
-                      <div className={cn("h-full w-full", activeBottomTab !== "TERMINAL" && "hidden")}>
-                        <WorkspaceTerminal projectPath={projectPath || undefined} />
-                      </div>
-                    </div>
-                  </div>
-                </ResizablePanel>
-              </>
-            )}
-          </ResizablePanelGroup>
-        </div>
-
-        {/* Right secondary rail — always visible full height on right */}
-        <WorkspaceSecondaryRail
-          activeView={activeSecondaryView}
-          onViewChange={handleSecondaryViewChange}
-          isOpen={rightPanel}
-        />
-      </div>
-      )}
 
       {/* Designer Workspace: layout with Sidebars and Rounded Infinite Canvas */}
       {workspaceMode === "designer" && (
@@ -865,7 +565,7 @@ export function WorkspaceShell() {
                         title="Opciones de zoom"
                       >
                         <span>{Math.round(designerZoom * 100)}%</span>
-                        <ChevronDown className="size-3 text-muted-foreground shrink-0" />
+                        <HugeiconsIcon icon={ArrowDown01Icon} className="size-3 text-muted-foreground shrink-0" />
                       </button>
                     }
                   />
@@ -922,7 +622,7 @@ export function WorkspaceShell() {
                   title="Play"
                   className="flex size-6 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted/80 hover:text-foreground transition-colors cursor-pointer"
                 >
-                  <Play className="size-3.5" />
+                  <HugeiconsIcon icon={PlayIcon} className="size-3.5" />
                 </button>
               </>
             );
@@ -945,11 +645,11 @@ export function WorkspaceShell() {
                   }
                   icon={
                     designerActiveTool === "frame" ? (
-                      <Frame className="size-3.5 text-primary shrink-0" />
+                      <HugeiconsIcon icon={FrameIcon} className="size-3.5 text-primary shrink-0" />
                     ) : selectedFrame ? (
-                      <Smartphone className="size-3.5 text-primary shrink-0" />
+                      <HugeiconsIcon icon={SmartPhone01Icon} className="size-3.5 text-primary shrink-0" />
                     ) : (
-                      <SlidersHorizontal className="size-3.5 text-primary shrink-0" />
+                      <HugeiconsIcon icon={SlidersHorizontalIcon} className="size-3.5 text-primary shrink-0" />
                     )
                   }
                 >
@@ -982,7 +682,7 @@ export function WorkspaceShell() {
                   {/* Left Pill */}
                   <div className="pointer-events-auto flex items-center justify-between gap-2 h-9 w-[220px] px-3 rounded-2xl border border-border/80 bg-background/85 backdrop-blur-xl shadow-xl text-foreground select-none">
                     <div className="flex items-center gap-2 min-w-0">
-                      <Layers className="size-4 text-primary shrink-0" />
+                      <HugeiconsIcon icon={Layers01Icon} className="size-4 text-primary shrink-0" />
                       <span className="text-xs font-medium truncate">
                         {projectName || "Vela Studio"}
                       </span>
@@ -997,7 +697,7 @@ export function WorkspaceShell() {
                       title="Maximizar sidebars"
                       className="flex size-6 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted/80 hover:text-foreground transition-colors"
                     >
-                      <PanelLeft className="size-3.5" />
+                      <HugeiconsIcon icon={PanelLeftIcon} className="size-3.5" />
                     </button>
                   </div>
 
@@ -1021,9 +721,8 @@ export function WorkspaceShell() {
       <WorkspaceStatusbar
         gitBranch={gitBranch}
         onToggleBottom={() => setBottomPanel(!bottomPanel)}
-        onSelectBottomTab={(tab) => {
+        onSelectBottomTab={() => {
           setBottomPanel(true);
-          setActiveBottomTab(tab);
         }}
       />
 

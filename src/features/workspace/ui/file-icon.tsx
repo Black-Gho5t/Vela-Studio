@@ -1,5 +1,15 @@
-import { MaterialIcon, getFileIcon, getFolderIcon } from "react-material-icon-theme";
+import { Dart } from "@react-symbols/icons/files";
+import {
+  DefaultFolderOpenedIcon,
+  FileIcon as SymbolFileIcon,
+  FolderIcon as SymbolFolderIcon,
+} from "@react-symbols/icons/utils";
 import { cn } from "@/lib/utils";
+
+const FLUTTER_FILE_ICONS = {
+  "pubspec.yaml": Dart,
+  "pubspec.lock": Dart,
+};
 
 interface FileIconProps {
   fileName: string;
@@ -8,27 +18,15 @@ interface FileIconProps {
 }
 
 export function FileIcon({ fileName, size = 16, className }: FileIconProps) {
-  const lowerName = fileName.toLowerCase();
-  const ext = lowerName.includes(".") ? lowerName.split(".").pop() || "" : "";
-
-  // Specific overrides for Flutter / Dart developer experience
-  let iconName: string;
-  if (lowerName === "pubspec.yaml" || lowerName === "pubspec.lock") {
-    iconName = "dart";
-  } else {
-    iconName = getFileIcon({
-      fileName: lowerName,
-      fileExtension: ext,
-      fallback: "file",
-    });
-  }
-
   return (
-    <MaterialIcon
-      name={iconName}
-      size={size}
-      className={cn("shrink-0 flex items-center justify-center [&>svg]:size-full", className)}
-      alt={fileName}
+    <SymbolFileIcon
+      fileName={fileName}
+      autoAssign
+      editFileNameData={FLUTTER_FILE_ICONS}
+      width={size}
+      height={size}
+      aria-label={fileName}
+      className={cn("shrink-0", className)}
     />
   );
 }
@@ -46,19 +44,26 @@ export function FolderMaterialIcon({
   size = 16,
   className,
 }: FolderIconProps) {
-  const lowerName = folderName.toLowerCase();
-  const iconName = getFolderIcon({
-    folderName: lowerName,
-    isOpen,
-    fallback: isOpen ? "folder-open" : "folder",
-  });
+  const sharedClassName = cn("shrink-0", className);
+
+  if (isOpen) {
+    return (
+      <DefaultFolderOpenedIcon
+        width={size}
+        height={size}
+        aria-label={folderName}
+        className={sharedClassName}
+      />
+    );
+  }
 
   return (
-    <MaterialIcon
-      name={iconName}
-      size={size}
-      className={cn("shrink-0 flex items-center justify-center [&>svg]:size-full", className)}
-      alt={folderName}
+    <SymbolFolderIcon
+      folderName={folderName.toLowerCase()}
+      width={size}
+      height={size}
+      aria-label={folderName}
+      className={sharedClassName}
     />
   );
 }

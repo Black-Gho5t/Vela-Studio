@@ -1,17 +1,5 @@
-import {
-  CaseSensitive,
-  ChevronDown,
-  ChevronRight,
-  Eraser,
-  FileSearch,
-  ListFilter,
-  Loader2,
-  Regex,
-  Replace,
-  ReplaceAll,
-  RotateCcw,
-  WholeWord,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowDown01Icon, ArrowRight01Icon, CaseSensitiveIcon, EraserIcon, FileSearchIcon, FilterHorizontalIcon, Loading03Icon, RegexIcon, ReplaceAllIcon, ReplaceIcon, RotateLeft01Icon, WholeWordIcon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
@@ -194,25 +182,25 @@ export function WorkspaceSearch() {
         </h2>
         <div className="flex items-center gap-0.5">
           <SearchActionIcon
-            icon={RotateCcw}
+            icon={RotateLeft01Icon}
             tooltip="Refresh"
             onClick={handleRefresh}
           />
           <SearchActionIcon
-            icon={Eraser}
+            icon={EraserIcon}
             tooltip="Clear Search"
             onClick={handleClear}
           />
           <SearchActionIcon
-            icon={ListFilter}
+            icon={FilterHorizontalIcon}
             tooltip="Toggle Filters"
             onClick={() => setIsFilterOpen(!isFilterOpen)}
           />
           <SearchActionIcon
             icon={
               collapsedFiles.size === results.length
-                ? ChevronRight
-                : ChevronDown
+                ? ArrowRight01Icon
+                : ArrowDown01Icon
             }
             tooltip="Toggle Collapse All"
             onClick={toggleCollapseAll}
@@ -232,9 +220,9 @@ export function WorkspaceSearch() {
             title={isReplaceOpen ? "Hide Replace" : "Show Replace"}
           >
             {isReplaceOpen ? (
-              <ChevronDown className="size-3.5" />
+              <HugeiconsIcon icon={ArrowDown01Icon} className="size-3.5" />
             ) : (
-              <ChevronRight className="size-3.5" />
+              <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5" />
             )}
           </Button>
 
@@ -255,22 +243,22 @@ export function WorkspaceSearch() {
               />
               <InputGroupAddon align="inline-end" className="gap-0.5 pr-1">
                 {isSearching && (
-                  <Loader2 className="size-3.5 text-muted-foreground animate-spin mr-1" />
+                  <HugeiconsIcon icon={Loading03Icon} className="size-3.5 text-muted-foreground animate-spin mr-1" />
                 )}
                 <SearchOptionIcon
-                  icon={CaseSensitive}
+                  icon={CaseSensitiveIcon}
                   active={matchCase}
                   tooltip="Match Case (Aa)"
                   onClick={() => setMatchCase(!matchCase)}
                 />
                 <SearchOptionIcon
-                  icon={WholeWord}
+                  icon={WholeWordIcon}
                   active={wholeWord}
                   tooltip="Match Whole Word (ab)"
                   onClick={() => setWholeWord(!wholeWord)}
                 />
                 <SearchOptionIcon
-                  icon={Regex}
+                  icon={RegexIcon}
                   active={isRegex}
                   tooltip="Use Regular Expression (*)"
                   onClick={() => setIsRegex(!isRegex)}
@@ -292,7 +280,7 @@ export function WorkspaceSearch() {
                 </InputGroup>
                 <div className="flex shrink-0 items-center gap-0.5">
                   <SearchActionIcon
-                    icon={ReplaceAll}
+                    icon={ReplaceAllIcon}
                     tooltip="Replace All in Workspace"
                     onClick={handleReplaceAll}
                   />
@@ -334,7 +322,7 @@ export function WorkspaceSearch() {
             <Empty className="p-4 border-none">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <FileSearch className="size-5 text-muted-foreground" />
+                  <HugeiconsIcon icon={FileSearchIcon} className="size-5 text-muted-foreground" />
                 </EmptyMedia>
                 <EmptyTitle className="text-sm">No search results</EmptyTitle>
                 <EmptyDescription className="text-xs text-muted-foreground">
@@ -348,7 +336,7 @@ export function WorkspaceSearch() {
             <Empty className="p-4 border-none">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <FileSearch className="size-5 text-muted-foreground" />
+                  <HugeiconsIcon icon={FileSearchIcon} className="size-5 text-muted-foreground" />
                 </EmptyMedia>
                 <EmptyTitle className="text-sm">No matches found</EmptyTitle>
                 <EmptyDescription className="text-xs text-muted-foreground">
@@ -374,9 +362,9 @@ export function WorkspaceSearch() {
                   >
                     <div className="flex items-center gap-1 overflow-hidden min-w-0">
                       {isCollapsed ? (
-                        <ChevronRight className="size-3.5 text-muted-foreground shrink-0" />
+                        <HugeiconsIcon icon={ArrowRight01Icon} className="size-3.5 text-muted-foreground shrink-0" />
                       ) : (
-                        <ChevronDown className="size-3.5 text-muted-foreground shrink-0" />
+                        <HugeiconsIcon icon={ArrowDown01Icon} className="size-3.5 text-muted-foreground shrink-0" />
                       )}
                       <FileIcon
                         fileName={fileName}
@@ -402,7 +390,7 @@ export function WorkspaceSearch() {
                           }}
                           className="size-5 hidden group-hover:flex items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-muted"
                         >
-                          <Replace className="size-3" />
+                          <HugeiconsIcon icon={ReplaceIcon} className="size-3" />
                         </button>
                       )}
                       <span className="rounded-full bg-muted/80 px-1.5 py-0.2 text-[10px] font-medium text-muted-foreground">
@@ -477,7 +465,7 @@ function HighlightedLineText({
 }
 
 function SearchActionIcon({
-  icon: Icon,
+  icon,
   tooltip,
   onClick,
 }: {
@@ -494,13 +482,13 @@ function SearchActionIcon({
       title={tooltip}
       onClick={onClick}
     >
-      <Icon className="size-3.5" />
+      <HugeiconsIcon icon={icon} strokeWidth={2} className="size-3.5" />
     </Button>
   );
 }
 
 function SearchOptionIcon({
-  icon: Icon,
+  icon,
   active,
   tooltip,
   onClick,
@@ -524,7 +512,7 @@ function SearchOptionIcon({
       title={tooltip}
       onClick={onClick}
     >
-      <Icon className="size-3.5" />
+      <HugeiconsIcon icon={icon} strokeWidth={2} className="size-3.5" />
     </Button>
   );
 }

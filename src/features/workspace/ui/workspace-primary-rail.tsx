@@ -1,9 +1,5 @@
-import {
-  FolderKanban,
-  GitBranch,
-  Search,
-  Settings2,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { FolderKanbanIcon, GitBranchIcon, Search01Icon, Settings02Icon } from "@hugeicons/core-free-icons";
 import {
   Tooltip,
   TooltipContent,
@@ -29,19 +25,19 @@ export function WorkspacePrimaryRail({
       id: "explorer",
       label: "Explorer",
       description: "Estructura y archivos activos",
-      icon: FolderKanban,
+      icon: FolderKanbanIcon,
     },
     {
       id: "search",
       label: "Search",
       description: "Búsqueda global del proyecto",
-      icon: Search,
+      icon: Search01Icon,
     },
     {
       id: "git",
       label: "Git",
       description: "Cambios, ramas y commits",
-      icon: GitBranch,
+      icon: GitBranchIcon,
     },
   ] as const;
 
@@ -50,7 +46,7 @@ export function WorkspacePrimaryRail({
       {/* Top: nav */}
       <div className="flex flex-col items-center gap-1 w-full">
         {/* Nav items */}
-        {navigationItems.map(({ id, label, description, icon: Icon }) => {
+        {navigationItems.map(({ id, label, description, icon }) => {
           const isActive = activeView === id;
           return (
             <div
@@ -93,7 +89,9 @@ export function WorkspacePrimaryRail({
                     />
                   }
                 >
-                  <Icon
+                  <HugeiconsIcon
+                    icon={icon}
+                    strokeWidth={2}
                     className={cn(
                       "size-[15px] transition-transform duration-150",
                       "group-hover/btn:scale-105",
@@ -133,7 +131,7 @@ export function WorkspacePrimaryRail({
               />
             }
           >
-            <Settings2 className="size-[15px] opacity-70 transition-transform duration-150 group-hover/btn:scale-105 group-hover/btn:opacity-100" />
+            <HugeiconsIcon icon={Settings02Icon} className="size-[15px] opacity-70 transition-transform duration-150 group-hover/btn:scale-105 group-hover/btn:opacity-100" />
           </TooltipTrigger>
           <TooltipContent side="right" sideOffset={12}>
             <div className="space-y-0.5">

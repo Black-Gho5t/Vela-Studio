@@ -1,29 +1,6 @@
 import * as React from "react";
-import {
-  Check,
-  CreditCard,
-  GitBranch,
-  LogOut,
-  PanelBottom,
-  PanelLeft,
-  PanelRight,
-  Play,
-  Bug,
-  Hammer,
-  CornerUpRight,
-  ChevronDown,
-  MoreVertical,
-  Layers,
-  Square,
-  FolderOpen,
-  User,
-  Users,
-  HelpCircle,
-  RotateCcw,
-  Zap,
-  FileCode2,
-  Loader2,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowDown01Icon, Bug01Icon, CornerUpRightIcon, CreditCardIcon, FileScriptIcon, FlashIcon, FolderOpenIcon, GitBranchIcon, HammerIcon, HelpCircleIcon, Layers01Icon, Loading03Icon, Logout01Icon, MoreVerticalIcon, PanelBottomIcon, PanelLeftIcon, PanelRightIcon, PlayIcon, RotateLeft01Icon, SquareIcon, Tick02Icon, UserGroupIcon, UserIcon } from "@hugeicons/core-free-icons";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -67,9 +44,9 @@ interface WorkspaceTitlebarProps {
 // ── constants ─────────────────────────────────────────────────────────────────
 
 const layoutButtons = [
-  { key: "left" as const,   icon: PanelLeft,   label: "Left panel",   shortcut: "⌘B" },
-  { key: "bottom" as const, icon: PanelBottom, label: "Bottom panel", shortcut: "⌘J" },
-  { key: "right" as const,  icon: PanelRight,  label: "Right panel",  shortcut: "⌘⇧R" },
+  { key: "left" as const,   icon: PanelLeftIcon,   label: "Left panel",   shortcut: "⌘B" },
+  { key: "bottom" as const, icon: PanelBottomIcon, label: "Bottom panel", shortcut: "⌘J" },
+  { key: "right" as const,  icon: PanelRightIcon,  label: "Right panel",  shortcut: "⌘⇧R" },
 ] as const;
 
 const user = {
@@ -269,18 +246,18 @@ export function WorkspaceTitlebar({
                       />
                     }
                   >
-                    <GitBranch className={cn("size-2.5 shrink-0 text-muted-foreground group-hover/branch:text-foreground", isSwitchingBranch && "animate-spin")} />
+                    <HugeiconsIcon icon={GitBranchIcon} className={cn("size-2.5 shrink-0 text-muted-foreground group-hover/branch:text-foreground", isSwitchingBranch && "animate-spin")} />
                     <span className="text-[10px] font-medium text-muted-foreground group-hover/branch:text-foreground truncate max-w-[85px]">
                       {isSwitchingBranch ? "Cambiando..." : gitBranch}
                     </span>
-                    <ChevronDown className="size-2.5 opacity-50 shrink-0 group-hover/branch:opacity-80" />
+                    <HugeiconsIcon icon={ArrowDown01Icon} className="size-2.5 opacity-50 shrink-0 group-hover/branch:opacity-80" />
                   </DropdownMenuTrigger>
 
                   <DropdownMenuContent align="start" sideOffset={6} className="w-60 p-1 text-xs">
                     <DropdownMenuGroup>
                       <DropdownMenuLabel className="px-2 py-1.5 text-[10.5px] font-semibold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
-                          <GitBranch className="size-3" />
+                          <HugeiconsIcon icon={GitBranchIcon} className="size-3" />
                           Ramas
                         </span>
                         <span className="text-[9.5px] font-normal lowercase opacity-70">
@@ -335,10 +312,10 @@ export function WorkspaceTitlebar({
                                 )}
                               >
                                 <div className="flex items-center gap-2 truncate">
-                                  <GitBranch className={cn("size-3 shrink-0", isCurrent ? "text-primary" : "text-muted-foreground")} />
+                                  <HugeiconsIcon icon={GitBranchIcon} className={cn("size-3 shrink-0", isCurrent ? "text-primary" : "text-muted-foreground")} />
                                   <span className="truncate">{b}</span>
                                 </div>
-                                {isCurrent && <Check className="size-3 text-primary shrink-0 ml-1" />}
+                                {isCurrent && <HugeiconsIcon icon={Tick02Icon} className="size-3 text-primary shrink-0 ml-1" />}
                               </DropdownMenuItem>
                             );
                           })}
@@ -358,7 +335,7 @@ export function WorkspaceTitlebar({
               onClick={handleOpenFolder}
               className="flex items-center gap-1.5 rounded-md bg-muted/40 hover:bg-muted/70 px-2.5 py-1 text-xs text-muted-foreground transition-all duration-150 hover:text-foreground cursor-pointer select-none outline-none focus-visible:ring-1 focus-visible:ring-ring active:scale-95"
             >
-              <FolderOpen className="size-3 text-muted-foreground" />
+              <HugeiconsIcon icon={FolderOpenIcon} className="size-3 text-muted-foreground" />
               <span>Abrir carpeta</span>
             </button>
           </>
@@ -395,7 +372,7 @@ export function WorkspaceTitlebar({
                 <span className="truncate max-w-[110px]">
                   {selectedDevice ? selectedDevice.name : (devices.length > 0 ? devices[0].name : "No Devices")}
                 </span>
-                <ChevronDown className="size-3 opacity-50 shrink-0" />
+                <HugeiconsIcon icon={ArrowDown01Icon} className="size-3 opacity-50 shrink-0" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="center" className="min-w-[170px]">
                 <DropdownMenuGroup>
@@ -437,14 +414,14 @@ export function WorkspaceTitlebar({
                   />
                 }
               >
-                <FileCode2 className="size-3 text-primary shrink-0" />
+                <HugeiconsIcon icon={FileScriptIcon} className="size-3 text-primary shrink-0" />
                 <span className="truncate max-w-[90px]">main.dart</span>
-                <ChevronDown className="size-3 opacity-50 shrink-0" />
+                <HugeiconsIcon icon={ArrowDown01Icon} className="size-3 opacity-50 shrink-0" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="center" className="min-w-[150px]">
                 <DropdownMenuGroup>
                   <DropdownMenuItem className="text-xs cursor-pointer font-semibold text-primary">
-                    <FileCode2 className="size-3 mr-1.5" />
+                    <HugeiconsIcon icon={FileScriptIcon} className="size-3 mr-1.5" />
                     <span>main.dart</span>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
@@ -467,7 +444,7 @@ export function WorkspaceTitlebar({
                       />
                     }
                   >
-                    <Square className="size-3 fill-current" />
+                    <HugeiconsIcon icon={SquareIcon} className="size-3 fill-current" />
                   </TooltipTrigger>
                   <TooltipContent side="bottom" sideOffset={6}>Detener aplicación (Stop)</TooltipContent>
                 </Tooltip>
@@ -483,7 +460,7 @@ export function WorkspaceTitlebar({
                       />
                     }
                   >
-                    <Loader2 className="size-3 animate-spin text-amber-500" />
+                    <HugeiconsIcon icon={Loading03Icon} className="size-3 animate-spin text-amber-500" />
                   </TooltipTrigger>
                   <TooltipContent side="bottom" sideOffset={6}>Compilando y arrancando... (clic para cancelar)</TooltipContent>
                 </Tooltip>
@@ -499,7 +476,7 @@ export function WorkspaceTitlebar({
                       />
                     }
                   >
-                    <Play className="size-3 fill-current" />
+                    <HugeiconsIcon icon={PlayIcon} className="size-3 fill-current" />
                   </TooltipTrigger>
                   <TooltipContent side="bottom" sideOffset={6}>Ejecutar (main.dart)</TooltipContent>
                 </Tooltip>
@@ -515,7 +492,7 @@ export function WorkspaceTitlebar({
                     />
                   }
                 >
-                  <Bug className="size-3.5" />
+                  <HugeiconsIcon icon={Bug01Icon} className="size-3.5" />
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>Debug</TooltipContent>
               </Tooltip>
@@ -532,7 +509,7 @@ export function WorkspaceTitlebar({
                     />
                   }
                 >
-                  <Zap className="size-3.5 fill-current" />
+                  <HugeiconsIcon icon={FlashIcon} className="size-3.5 fill-current" />
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>Hot Reload (⚡)</TooltipContent>
               </Tooltip>
@@ -549,7 +526,7 @@ export function WorkspaceTitlebar({
                     />
                   }
                 >
-                  <RotateCcw className="size-3" />
+                  <HugeiconsIcon icon={RotateLeft01Icon} className="size-3" />
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>Hot Restart (⇧⌘\)</TooltipContent>
               </Tooltip>
@@ -565,20 +542,20 @@ export function WorkspaceTitlebar({
                     />
                   }
                 >
-                  <MoreVertical className="size-3.5" />
+                  <HugeiconsIcon icon={MoreVerticalIcon} className="size-3.5" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="center" className="min-w-[180px]">
                   <DropdownMenuGroup>
                     <DropdownMenuItem className="text-xs cursor-pointer">
-                      <Hammer className="size-3.5 mr-2 text-muted-foreground" />
+                      <HugeiconsIcon icon={HammerIcon} className="size-3.5 mr-2 text-muted-foreground" />
                       <span>Compilar proyecto</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem className="text-xs cursor-pointer">
-                      <Layers className="size-3.5 mr-2 text-muted-foreground" />
+                      <HugeiconsIcon icon={Layers01Icon} className="size-3.5 mr-2 text-muted-foreground" />
                       <span>Sincronizar Gradle / Pub</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem className="text-xs cursor-pointer">
-                      <CornerUpRight className="size-3.5 mr-2 text-muted-foreground" />
+                      <HugeiconsIcon icon={CornerUpRightIcon} className="size-3.5 mr-2 text-muted-foreground" />
                       <span>Step Out</span>
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
@@ -596,7 +573,7 @@ export function WorkspaceTitlebar({
         {currentMode !== "designer" && (
           <>
             <div className="flex items-center gap-0.5">
-              {layoutButtons.map(({ key, icon: Icon, label, shortcut }) => (
+              {layoutButtons.map(({ key, icon, label, shortcut }) => (
                 <Tooltip key={key}>
                   <TooltipTrigger
                     render={
@@ -616,7 +593,7 @@ export function WorkspaceTitlebar({
                       />
                     }
                   >
-                    <Icon className="size-3.5" />
+                    <HugeiconsIcon icon={icon} strokeWidth={2} className="size-3.5" />
                   </TooltipTrigger>
                   <TooltipContent side="bottom" sideOffset={6}>
                     <div className="flex items-center gap-2">
@@ -681,15 +658,15 @@ export function WorkspaceTitlebar({
 
             <DropdownMenuGroup>
               <DropdownMenuItem className="cursor-pointer">
-                <User className="size-4" />
+                <HugeiconsIcon icon={UserIcon} className="size-4" />
                 Profile
               </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer">
-                <Users className="size-4" />
+                <HugeiconsIcon icon={UserGroupIcon} className="size-4" />
                 Community
               </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer">
-                <CreditCard className="size-4" />
+                <HugeiconsIcon icon={CreditCardIcon} className="size-4" />
                 Subscription
               </DropdownMenuItem>
             </DropdownMenuGroup>
@@ -698,7 +675,7 @@ export function WorkspaceTitlebar({
 
             <DropdownMenuGroup>
               <DropdownMenuItem className="cursor-pointer">
-                <HelpCircle className="size-4" />
+                <HugeiconsIcon icon={HelpCircleIcon} className="size-4" />
                 Help Center
               </DropdownMenuItem>
             </DropdownMenuGroup>
@@ -706,7 +683,7 @@ export function WorkspaceTitlebar({
             <DropdownMenuSeparator />
 
             <DropdownMenuItem className="cursor-pointer text-destructive focus:text-destructive">
-              <LogOut className="size-4" />
+              <HugeiconsIcon icon={Logout01Icon} className="size-4" />
               Sign out
             </DropdownMenuItem>
           </DropdownMenuContent>

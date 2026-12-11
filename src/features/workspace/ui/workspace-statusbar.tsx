@@ -1,13 +1,5 @@
-import {
-  GitBranch,
-  XCircle,
-  AlertTriangle,
-  CheckCheck,
-  RefreshCw,
-  Radio,
-  FileCode2,
-  Loader2,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Alert02Icon, CancelCircleIcon, FileScriptIcon, GitBranchIcon, Loading03Icon, RadioIcon, RefreshCwIcon, TickDouble02Icon } from "@hugeicons/core-free-icons";
 import { useWorkspaceStore } from "../model/workspace.store";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -87,11 +79,11 @@ export function WorkspaceStatusbar({
                 />
               }
             >
-              <GitBranch className="size-3 shrink-0" />
+              <HugeiconsIcon icon={GitBranchIcon} className="size-3 shrink-0" />
               <span className="truncate max-w-[120px] font-medium">
                 {gitBranch || "main"}
               </span>
-              <RefreshCw className="size-2.5 opacity-50 shrink-0 ml-0.5" />
+              <HugeiconsIcon icon={RefreshCwIcon} className="size-2.5 opacity-50 shrink-0 ml-0.5" />
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6}>
               Rama Git actual ({gitBranch || "main"})
@@ -111,11 +103,11 @@ export function WorkspaceStatusbar({
             }
           >
             <span className="flex items-center gap-1">
-              <XCircle className="size-3 text-muted-foreground/60" />
+              <HugeiconsIcon icon={CancelCircleIcon} className="size-3 text-muted-foreground/60" />
               <span>0</span>
             </span>
             <span className="flex items-center gap-1">
-              <AlertTriangle className="size-3 text-muted-foreground/60" />
+              <HugeiconsIcon icon={Alert02Icon} className="size-3 text-muted-foreground/60" />
               <span>0</span>
             </span>
           </TooltipTrigger>
@@ -137,7 +129,7 @@ export function WorkspaceStatusbar({
               />
             }
           >
-            <Radio className="size-3 text-emerald-500 shrink-0" />
+            <HugeiconsIcon icon={RadioIcon} className="size-3 text-emerald-500 shrink-0" />
             <span className="truncate">Flutter 3.x</span>
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={6}>
@@ -176,7 +168,7 @@ export function WorkspaceStatusbar({
                 />
               }
             >
-              <Loader2 className="size-3 animate-spin text-amber-400" />
+              <HugeiconsIcon icon={Loading03Icon} className="size-3 animate-spin text-amber-400" />
               <span className="truncate font-medium">Compilando app...</span>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6}>
@@ -244,7 +236,7 @@ export function WorkspaceStatusbar({
                     />
                   }
                 >
-                  <FileCode2 className="size-3 text-primary/80 shrink-0" />
+                  <HugeiconsIcon icon={FileScriptIcon} className="size-3 text-primary/80 shrink-0" />
                   <span>{language}</span>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={6}>
@@ -260,7 +252,7 @@ export function WorkspaceStatusbar({
                   <div className="flex items-center gap-1 px-1.5 py-0.5 opacity-80" />
                 }
               >
-                <CheckCheck className="size-3 text-emerald-500/80" />
+                <HugeiconsIcon icon={TickDouble02Icon} className="size-3 text-emerald-500/80" />
                 <span>Prettier</span>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={6}>

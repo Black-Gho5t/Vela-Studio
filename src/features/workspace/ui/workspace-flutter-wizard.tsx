@@ -1,4 +1,5 @@
-import { Folder, Layers, Package, Plug, Smartphone, X } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Cancel01Icon, Folder01Icon, Layers01Icon, PackageIcon, Plug01Icon, SmartPhone01Icon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { AnimatePresence, motion } from "motion/react";
@@ -16,31 +17,31 @@ const templates = [
     id: "app",
     name: "Application",
     desc: "A standard Flutter app",
-    icon: Smartphone,
+    icon: SmartPhone01Icon,
   },
   {
     id: "empty",
     name: "Empty Application",
     desc: "A barebones Flutter app",
-    icon: Smartphone,
+    icon: SmartPhone01Icon,
   },
   {
     id: "module",
     name: "Module",
     desc: "Embeddable Flutter component",
-    icon: Layers,
+    icon: Layers01Icon,
   },
   {
     id: "package",
     name: "Package",
     desc: "Shareable Dart code",
-    icon: Package,
+    icon: PackageIcon,
   },
   {
     id: "plugin",
     name: "Plugin",
     desc: "Shareable Dart code with native bridges",
-    icon: Plug,
+    icon: Plug01Icon,
   },
 ];
 
@@ -241,7 +242,7 @@ export function WorkspaceFlutterWizard({
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2.5">
                     <div className="flex size-7 items-center justify-center rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30 shadow-[0_0_12px_rgba(56,189,248,0.25)]">
-                      <Smartphone className="size-3.5" />
+                      <HugeiconsIcon icon={SmartPhone01Icon} className="size-3.5" />
                     </div>
                     <div>
                       <DialogPrimitive.Title className="text-sm font-semibold tracking-tight text-white flex items-center gap-2">
@@ -262,7 +263,7 @@ export function WorkspaceFlutterWizard({
                     className="flex size-6 items-center justify-center rounded-full bg-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-colors cursor-pointer"
                     aria-label="Close"
                   >
-                    <X className="size-3" />
+                    <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
                   </button>
                 </div>
 
@@ -301,7 +302,7 @@ export function WorkspaceFlutterWizard({
                                 : "bg-white/5 border border-white/10 text-zinc-400"
                             )}
                           >
-                            <t.icon className="size-4" />
+                            <HugeiconsIcon icon={t.icon} strokeWidth={2} className="size-4" />
                           </div>
                           <div className="flex flex-col">
                             <span className="text-xs font-medium leading-none mb-1 text-white">
@@ -367,7 +368,7 @@ export function WorkspaceFlutterWizard({
                             className="shrink-0 size-9 rounded-xl border-white/10 bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white"
                             title="Browse folder"
                           >
-                            <Folder className="size-4" />
+                            <HugeiconsIcon icon={Folder01Icon} className="size-4" />
                           </Button>
                         </div>
                       </div>

@@ -745,6 +745,13 @@ async fn create_flutter_project(
     project_path: String,
     project_name: String,
     template: String,
+    platforms: Option<Vec<String>>,
+    org: Option<String>,
+    description: Option<String>,
+    android_language: Option<String>,
+    ios_language: Option<String>,
+    init_git: Option<bool>,
+    include_tests: Option<bool>,
 ) -> Result<String, String> {
     use std::process::Command;
 
@@ -774,20 +781,62 @@ async fn create_flutter_project(
         _ => "--template=app",
     };
 
-    let mut args = vec!["create", template_arg];
+    let supports_platforms = matches!(template.as_str(), "app" | "empty" | "plugin");
+    let mut args: Vec<String> = vec!["create".to_string(), template_arg.to_string()];
+
     if template == "empty" {
-        args.push("--empty");
+        args.push("--empty".to_string());
     }
-    args.push("--project-name");
-    args.push(&project_name);
-    args.push(&project_name);
+
+    if supports_platforms {
+        if let Some(list) = platforms {
+            let valid: Vec<String> = list
+                .into_iter()
+                .filter(|p| {
+                    matches!(
+                        p.as_str(),
+                        "ios" | "android" | "web" | "macos" | "windows" | "linux"
+                    )
+                })
+                .collect();
+            if !valid.is_empty() {
+                args.push(format!("--platforms={}", valid.join(",")));
+            }
+        }
+        if let Some(lang) = android_language.as_deref() {
+            if matches!(lang, "kotlin" | "java") {
+                args.push("--android-language".to_string());
+                args.push(lang.to_string());
+            }
+        }
+        if let Some(lang) = ios_language.as_deref() {
+            if matches!(lang, "swift" | "objc") {
+                args.push("--ios-language".to_string());
+                args.push(lang.to_string());
+            }
+        }
+    }
+
+    if let Some(org_val) = org.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+        args.push("--org".to_string());
+        args.push(org_val.to_string());
+    }
+
+    if let Some(desc_val) = description.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+        args.push("--description".to_string());
+        args.push(desc_val.to_string());
+    }
+
+    args.push("--project-name".to_string());
+    args.push(project_name.clone());
+    args.push(project_name.clone());
 
     let flutter_bin = resolve_flutter_path();
     let output = if cfg!(target_os = "windows") {
         let mut cmd = Command::new("cmd");
         cmd.current_dir(&expanded_path);
         cmd.arg("/C").arg(&flutter_bin);
-        for arg in args {
+        for arg in &args {
             cmd.arg(arg);
         }
         cmd.output()
@@ -801,7 +850,7 @@ async fn create_flutter_project(
         match cmd.output() {
             Ok(out) => Ok(out),
             Err(_) => {
-                // Fallback to user login shell if flutter is defined in shell rc
+                // Fallback to user login shell passing args safely via "$@"
                 let shell = std::env::var("SHELL").unwrap_or_else(|_| {
                     if std::path::Path::new("/bin/bash").exists() {
                         "/bin/bash".to_string()
@@ -809,19 +858,39 @@ async fn create_flutter_project(
                         "/bin/sh".to_string()
                     }
                 });
-                let cmd_str = format!("flutter {}", args.join(" "));
-                Command::new(&shell)
+                let mut fallback = Command::new(&shell);
+                fallback
                     .current_dir(&expanded_path)
                     .arg("-l")
                     .arg("-c")
-                    .arg(&cmd_str)
-                    .output()
+                    .arg("flutter \"$@\"")
+                    .arg("--");
+                for arg in &args {
+                    fallback.arg(arg);
+                }
+                fallback.output()
             }
         }
     }
     .map_err(|e| format!("Failed to execute flutter create: {}", e))?;
 
     if output.status.success() {
+        let target_dir = std::path::Path::new(&expanded_path).join(&project_name);
+
+        if include_tests == Some(false) {
+            let test_dir = target_dir.join("test");
+            if test_dir.exists() {
+                let _ = std::fs::remove_dir_all(&test_dir);
+            }
+        }
+
+        if init_git == Some(true) {
+            let _ = Command::new("git")
+                .current_dir(&target_dir)
+                .arg("init")
+                .output();
+        }
+
         Ok(String::from_utf8_lossy(&output.stdout).to_string())
     } else {
         let err = String::from_utf8_lossy(&output.stderr).to_string();

@@ -1,5 +1,6 @@
 import { Component, ErrorInfo, ReactNode } from "react";
-import { AlertTriangle, RotateCcw } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Alert02Icon, RotateLeft01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "./ui/button";
 
 interface Props {
@@ -41,7 +42,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="flex h-screen w-screen flex-col items-center justify-center bg-background p-6 text-foreground select-none">
           <div className="flex max-w-md flex-col items-center text-center">
             <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-              <AlertTriangle className="size-6" />
+              <HugeiconsIcon icon={Alert02Icon} className="size-6" />
             </div>
             <h1 className="text-lg font-semibold tracking-tight">
               Algo salió mal en la interfaz
@@ -60,7 +61,7 @@ export class ErrorBoundary extends Component<Props, State> {
               size="sm"
               className="mt-6 gap-2 text-xs cursor-pointer"
             >
-              <RotateCcw className="size-3.5" />
+              <HugeiconsIcon icon={RotateLeft01Icon} className="size-3.5" />
               <span>Recargar interfaz</span>
             </Button>
           </div>

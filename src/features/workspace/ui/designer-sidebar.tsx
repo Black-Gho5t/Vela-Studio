@@ -1,31 +1,25 @@
 import * as React from "react";
 import {
-  PanelLeftClose,
-  SlidersHorizontal,
-  Palette,
-  Smartphone,
-  Copy,
-  Check,
-  Plus,
-  RefreshCw,
-  Layers,
-  Component,
-  LayoutDashboard,
-  Rows,
-  Type,
-  Square,
-  CreditCard,
-  MousePointerClick,
-  Eye,
-  EyeOff,
-  Lock,
-  Unlock,
-  ChevronDown,
-  ChevronRight,
-  Sparkles,
-  GripVertical,
-  Minus,
-} from "lucide-react";
+  FluentAdd,
+  FluentEditorLayout,
+  FluentExtensions,
+  FluentLayout,
+  FluentLock,
+  FluentRefresh,
+  FluentSettings,
+  FluentSidebarLeftCollapse,
+  FluentSplitHorizontal,
+  FluentSymbolClass,
+  FluentSymbolColor,
+  FluentSymbolEvent,
+  FluentSymbolField,
+  FluentSymbolMisc,
+  FluentSymbolString,
+  FluentSymbolStructure,
+  FluentUnlock,
+} from "@react-symbols/icons/fluent";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowDown01Icon, ArrowRight01Icon, Copy01Icon, DragDropVerticalIcon, EyeIcon, EyeOffIcon, MinusSignIcon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -92,7 +86,7 @@ function LayerTreeRow({
   onClick,
   isSelected,
 }: {
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   name: string;
   tag?: string;
   onClick?: () => void;
@@ -127,7 +121,7 @@ const DRAGGABLE_COMPONENTS = [
     name: "Botón",
     label: "Botón",
     description: "Botón para pulsación interactiva",
-    icon: MousePointerClick,
+    icon: FluentSymbolEvent,
     width: 120,
     height: 40,
     badge: "Acción",
@@ -137,7 +131,7 @@ const DRAGGABLE_COMPONENTS = [
     name: "Texto",
     label: "Título de Pantalla",
     description: "Etiqueta o encabezado de texto",
-    icon: Type,
+    icon: FluentSymbolString,
     width: 130,
     height: 30,
     badge: "Tipografía",
@@ -147,7 +141,7 @@ const DRAGGABLE_COMPONENTS = [
     name: "Tarjeta",
     label: "Tarjeta",
     description: "Superficie de contenido elevada",
-    icon: CreditCard,
+    icon: FluentSymbolClass,
     width: 150,
     height: 70,
     badge: "Contenedor",
@@ -157,7 +151,7 @@ const DRAGGABLE_COMPONENTS = [
     name: "Campo de Texto",
     label: "Escribe algo...",
     description: "Entrada para formularios",
-    icon: Square,
+    icon: FluentSymbolField,
     width: 150,
     height: 40,
     badge: "Formulario",
@@ -167,7 +161,7 @@ const DRAGGABLE_COMPONENTS = [
     name: "Icono",
     label: "Icono",
     description: "Icono gráfico Flutter",
-    icon: Sparkles,
+    icon: FluentSymbolMisc,
     width: 40,
     height: 40,
     badge: "Medios",
@@ -177,7 +171,7 @@ const DRAGGABLE_COMPONENTS = [
     name: "Contenedor",
     label: "Caja",
     description: "Caja con borde para agrupar widgets",
-    icon: Layers,
+    icon: FluentSymbolStructure,
     width: 130,
     height: 75,
     badge: "Layout",
@@ -533,7 +527,7 @@ class CustomButton extends StatelessWidget {
 
         <SidebarHeader className="h-9 px-3 py-0 flex-row items-center justify-between shrink-0 gap-0">
           <div className="flex items-center gap-2 min-w-0">
-            {icon || <SlidersHorizontal className="size-3.5 text-primary shrink-0" />}
+            {icon || <FluentSettings className="size-3.5 text-primary shrink-0" />}
             <span className="text-xs font-semibold text-foreground truncate tracking-tight">
               {title || "Propiedades"}
             </span>
@@ -572,25 +566,25 @@ class CustomButton extends StatelessWidget {
       id: "screens" as const,
       label: "Screens",
       description: "Pantallas detectadas en el proyecto",
-      icon: Smartphone,
+      icon: FluentEditorLayout,
     },
     {
       id: "layers" as const,
       label: "Capas",
       description: "Árbol de capas y componentes",
-      icon: Layers,
+      icon: FluentSymbolStructure,
     },
     {
       id: "components" as const,
       label: "Componentes",
       description: "Biblioteca de componentes Flutter",
-      icon: Component,
+      icon: FluentExtensions,
     },
     {
       id: "variables" as const,
       label: "Variables",
       description: "Variables de color",
-      icon: Palette,
+      icon: FluentSymbolColor,
     },
   ];
 
@@ -675,28 +669,28 @@ class CustomButton extends StatelessWidget {
           <div className="flex items-center gap-2 min-w-0">
             {isLayersActive ? (
               <>
-                <Layers className="size-3.5 text-primary shrink-0" />
+                <FluentSymbolStructure className="size-3.5 text-primary shrink-0" />
                 <span className="text-xs font-semibold text-foreground truncate tracking-tight">
                   Capas y Widgets
                 </span>
               </>
             ) : activeRailTab === "screens" ? (
               <>
-                <Smartphone className="size-3.5 text-primary shrink-0" />
+                <FluentEditorLayout className="size-3.5 text-primary shrink-0" />
                 <span className="text-xs font-semibold text-foreground truncate tracking-tight">
                   Screens ({detectedScreens.length})
                 </span>
               </>
             ) : activeRailTab === "components" ? (
               <>
-                <Component className="size-3.5 text-primary shrink-0" />
+                <FluentExtensions className="size-3.5 text-primary shrink-0" />
                 <span className="text-xs font-semibold text-foreground truncate tracking-tight">
                   Componentes
                 </span>
               </>
             ) : (
               <>
-                <Palette className="size-3.5 text-primary shrink-0" />
+                <FluentSymbolColor className="size-3.5 text-primary shrink-0" />
                 <span className="text-xs font-semibold text-foreground truncate tracking-tight">
                   Variables de Color
                 </span>
@@ -712,7 +706,7 @@ class CustomButton extends StatelessWidget {
               title="Minimizar panel"
               className="size-6 text-muted-foreground hover:bg-muted hover:text-foreground"
             >
-              <PanelLeftClose className="size-3.5" />
+              <FluentSidebarLeftCollapse className="size-3.5" />
             </Button>
           )}
         </div>
@@ -737,7 +731,7 @@ class CustomButton extends StatelessWidget {
                 {frames.length === 0 ? (
                   <div className="flex flex-col items-center justify-center p-6 text-center border border-dashed border-sidebar-border/80 rounded-lg bg-sidebar-accent/10 space-y-2">
                     <div className="size-8 rounded-full bg-muted/60 flex items-center justify-center text-muted-foreground">
-                      <Layers className="size-4" />
+                      <FluentSymbolStructure className="size-4" />
                     </div>
                     <div className="space-y-0.5">
                       <span className="text-xs font-medium text-foreground">Sin capas en el canvas</span>
@@ -775,12 +769,12 @@ class CustomButton extends StatelessWidget {
                                 className="size-4 flex items-center justify-center rounded hover:bg-muted text-muted-foreground shrink-0"
                               >
                                 {isCollapsed ? (
-                                  <ChevronRight className="size-3" />
+                                  <HugeiconsIcon icon={ArrowRight01Icon} className="size-3" />
                                 ) : (
-                                  <ChevronDown className="size-3" />
+                                  <HugeiconsIcon icon={ArrowDown01Icon} className="size-3" />
                                 )}
                               </button>
-                              <Smartphone className="size-3.5 shrink-0 text-primary" />
+                              <FluentEditorLayout className="size-3.5 shrink-0 text-primary" />
                               <span className="text-xs truncate font-medium">{frame.name}</span>
                             </div>
 
@@ -798,9 +792,9 @@ class CustomButton extends StatelessWidget {
                                 title={isHidden ? "Mostrar marco" : "Ocultar marco"}
                               >
                                 {isHidden ? (
-                                  <EyeOff className="size-3 text-muted-foreground/60" />
+                                  <HugeiconsIcon icon={EyeOffIcon} className="size-3 text-muted-foreground/60" />
                                 ) : (
-                                  <Eye className="size-3" />
+                                  <HugeiconsIcon icon={EyeIcon} className="size-3" />
                                 )}
                               </button>
                             </div>
@@ -811,7 +805,7 @@ class CustomButton extends StatelessWidget {
                             <div className="ml-3 pl-2.5 border-l border-sidebar-border/60 space-y-0.5 pt-0.5">
                               {/* Screen Root Widget */}
                               <LayerTreeRow
-                                icon={LayoutDashboard}
+                                icon={FluentLayout}
                                 name="Scaffold"
                                 tag={frame.screenLayout || "Root"}
                                 onClick={() => onSelectFrameId?.(frame.id)}
@@ -822,7 +816,7 @@ class CustomButton extends StatelessWidget {
                               {frame.layoutFlow && frame.layoutFlow !== "none" && (
                                 <div className="ml-2.5 pl-2 border-l border-sidebar-border/40 space-y-0.5">
                                   <LayerTreeRow
-                                    icon={Rows}
+                                    icon={FluentSplitHorizontal}
                                     name={
                                       frame.layoutFlow === "horizontal"
                                         ? "Row"
@@ -858,15 +852,15 @@ class CustomButton extends StatelessWidget {
                                       >
                                         <div className="flex items-center gap-1.5 min-w-0">
                                           {el.type === "button" ? (
-                                            <MousePointerClick className="size-3 text-primary shrink-0" />
+                                            <FluentSymbolEvent className="size-3 text-primary shrink-0" />
                                           ) : el.type === "text" ? (
-                                            <Type className="size-3 text-sky-400 shrink-0" />
+                                            <FluentSymbolString className="size-3 text-sky-400 shrink-0" />
                                           ) : el.type === "card" ? (
-                                            <CreditCard className="size-3 text-amber-400 shrink-0" />
+                                            <FluentSymbolClass className="size-3 text-amber-400 shrink-0" />
                                           ) : el.type === "input" ? (
-                                            <Square className="size-3 text-emerald-400 shrink-0" />
+                                            <FluentSymbolField className="size-3 text-emerald-400 shrink-0" />
                                           ) : (
-                                            <Sparkles className="size-3 text-purple-400 shrink-0" />
+                                            <FluentSymbolMisc className="size-3 text-purple-400 shrink-0" />
                                           )}
                                           <span className="truncate">{el.label || el.name}</span>
                                         </div>
@@ -886,7 +880,7 @@ class CustomButton extends StatelessWidget {
                                               el.isVisible === false ? "flex text-destructive" : "hidden group-hover/el:flex"
                                             )}
                                           >
-                                            {el.isVisible === false ? <EyeOff className="size-2.5" /> : <Eye className="size-2.5" />}
+                                            {el.isVisible === false ? <HugeiconsIcon icon={EyeOffIcon} className="size-2.5" /> : <HugeiconsIcon icon={EyeIcon} className="size-2.5" />}
                                           </button>
                                           <button
                                             type="button"
@@ -903,7 +897,7 @@ class CustomButton extends StatelessWidget {
                                               el.isLocked ? "flex text-amber-500" : "hidden group-hover/el:flex"
                                             )}
                                           >
-                                            {el.isLocked ? <Lock className="size-2.5" /> : <Unlock className="size-2.5" />}
+                                            {el.isLocked ? <FluentLock className="size-2.5" /> : <FluentUnlock className="size-2.5" />}
                                           </button>
                                           <span className="text-[9px] font-mono text-muted-foreground/50">
                                             {el.x},{el.y}
@@ -918,7 +912,7 @@ class CustomButton extends StatelessWidget {
                                               title="Eliminar elemento"
                                               className="hidden group-hover/el:flex size-4 items-center justify-center rounded hover:bg-destructive/10 hover:text-destructive text-muted-foreground transition-colors"
                                             >
-                                              <Minus className="size-2.5" />
+                                              <HugeiconsIcon icon={MinusSignIcon} className="size-2.5" />
                                             </button>
                                           )}
                                         </div>
@@ -953,7 +947,7 @@ class CustomButton extends StatelessWidget {
                     title="Re-escanear pantallas del proyecto"
                     className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-foreground disabled:opacity-40 transition-colors cursor-pointer"
                   >
-                    <RefreshCw className={cn("size-3", isScanningScreens && "animate-spin")} />
+                    <FluentRefresh className={cn("size-3", isScanningScreens && "animate-spin")} />
                     <span>Escanear</span>
                   </button>
                 </div>
@@ -961,7 +955,7 @@ class CustomButton extends StatelessWidget {
                 {!projectPath ? (
                   <div className="flex flex-col items-center justify-center p-6 text-center border border-dashed border-sidebar-border/80 rounded-lg bg-sidebar-accent/10 space-y-2">
                     <div className="size-8 rounded-full bg-muted/60 flex items-center justify-center text-muted-foreground">
-                      <Smartphone className="size-4" />
+                      <FluentEditorLayout className="size-4" />
                     </div>
                     <div className="space-y-0.5">
                       <span className="text-xs font-medium text-foreground">Sin proyecto abierto</span>
@@ -977,7 +971,7 @@ class CustomButton extends StatelessWidget {
                 ) : detectedScreens.length === 0 ? (
                   <div className="flex flex-col items-center justify-center p-6 text-center border border-dashed border-sidebar-border/80 rounded-lg bg-sidebar-accent/10 space-y-2">
                     <div className="size-8 rounded-full bg-muted/60 flex items-center justify-center text-muted-foreground">
-                      <Smartphone className="size-4" />
+                      <FluentEditorLayout className="size-4" />
                     </div>
                     <div className="space-y-1">
                       <span className="text-xs font-medium text-foreground">Sin pantallas detectadas</span>
@@ -1013,7 +1007,7 @@ class CustomButton extends StatelessWidget {
                         >
                           <div className="flex items-center justify-between gap-2 w-full">
                             <div className="flex items-center gap-1.5 min-w-0">
-                              <Smartphone
+                              <FluentEditorLayout
                                 className={cn(
                                   "size-3.5 shrink-0",
                                   isSelected ? "text-primary" : "text-muted-foreground group-hover:text-foreground"
@@ -1082,7 +1076,7 @@ class CustomButton extends StatelessWidget {
                         className="group flex items-center justify-between p-2 rounded-lg border border-sidebar-border/60 bg-sidebar-accent/20 hover:bg-sidebar-accent/50 hover:border-primary/40 cursor-grab active:cursor-grabbing transition-all select-none"
                       >
                         <div className="flex items-center gap-2 min-w-0">
-                          <GripVertical className="size-3 text-muted-foreground/40 group-hover:text-muted-foreground shrink-0" />
+                          <HugeiconsIcon icon={DragDropVerticalIcon} className="size-3 text-muted-foreground/40 group-hover:text-muted-foreground shrink-0" />
                           <div className="size-7 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
                             <CompIcon className="size-3.5" />
                           </div>
@@ -1120,7 +1114,7 @@ class CustomButton extends StatelessWidget {
                           title="Añadir a la pantalla activa"
                           className="size-6 flex items-center justify-center rounded text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-colors shrink-0"
                         >
-                          <Plus className="size-3.5" />
+                          <FluentAdd className="size-3.5" />
                         </button>
                       </div>
                     );
@@ -1152,9 +1146,9 @@ class CustomButton extends StatelessWidget {
                         className="w-full text-xs h-6 font-medium gap-1"
                       >
                         {isInitializingComponents ? (
-                          <RefreshCw className="size-3 animate-spin" />
+                          <FluentRefresh className="size-3 animate-spin" />
                         ) : (
-                          <Sparkles className="size-3" />
+                          <FluentSymbolMisc className="size-3" />
                         )}
                         Crear archivo inicial
                       </Button>
@@ -1170,7 +1164,7 @@ class CustomButton extends StatelessWidget {
                           >
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-1.5 min-w-0">
-                                <Component className="size-3 text-primary shrink-0" />
+                                <FluentExtensions className="size-3 text-primary shrink-0" />
                                 <span className="text-xs font-medium text-foreground truncate">
                                   {comp.name}
                                 </span>
@@ -1183,9 +1177,9 @@ class CustomButton extends StatelessWidget {
                                   className="size-5 flex items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
                                 >
                                   {isCopied ? (
-                                    <Check className="size-3 text-emerald-500" />
+                                    <HugeiconsIcon icon={Tick02Icon} className="size-3 text-emerald-500" />
                                   ) : (
-                                    <Copy className="size-3" />
+                                    <HugeiconsIcon icon={Copy01Icon} className="size-3" />
                                   )}
                                 </button>
                               </div>
@@ -1227,7 +1221,7 @@ class CustomButton extends StatelessWidget {
                       title="Recargar variables desde el código Flutter"
                       className="size-5 text-muted-foreground hover:text-foreground"
                     >
-                      <RefreshCw
+                      <FluentRefresh
                         className={cn("size-3", isLoadingTheme && "animate-spin text-primary")}
                       />
                     </Button>
@@ -1238,7 +1232,7 @@ class CustomButton extends StatelessWidget {
                       title="Añadir variable de color a Flutter"
                       className="size-5 text-muted-foreground hover:text-foreground"
                     >
-                      <Plus className="size-3.5" />
+                      <FluentAdd className="size-3.5" />
                     </Button>
                   </div>
                 </div>
@@ -1325,9 +1319,9 @@ class CustomButton extends StatelessWidget {
                         >
                           <span>{color.value}</span>
                           {isCopied ? (
-                            <Check className="size-2.5 text-emerald-500" />
+                            <HugeiconsIcon icon={Tick02Icon} className="size-2.5 text-emerald-500" />
                           ) : (
-                            <Copy className="size-2.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <HugeiconsIcon icon={Copy01Icon} className="size-2.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                           )}
                         </button>
                       </div>

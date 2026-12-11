@@ -12,11 +12,18 @@
   "app": {
     "windows": [
       {
-        "title": "Vela",
-        "width": 1200,
-        "height": 750,
+        "label": "hub",
+        "title": "Vela Hub",
+        "width": 900,
+        "height": 600,
+        "center": true,
+        "transparent": true,
         "hiddenTitle": true,
-        "titleBarStyle": "Overlay"
+        "titleBarStyle": "Overlay",
+        "windowEffects": {
+          "effects": ["liquidGlassRegular", "sidebar", "mica"],
+          "state": "followsWindowActiveState"
+        }
       }
     ],
     "security": {

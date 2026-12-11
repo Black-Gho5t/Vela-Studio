@@ -1,5 +1,6 @@
 import { open as openDialog, confirm as confirmDialog } from "@tauri-apps/plugin-dialog";
-import { ChevronRight, FolderOpen, Smartphone, Trash2, Layout, Code2, RefreshCw } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowRight01Icon, Delete02Icon, FolderOpenIcon, Layout01Icon, RefreshCwIcon, SmartPhone01Icon, SourceCodeIcon } from "@hugeicons/core-free-icons";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { FileIcon, FolderMaterialIcon } from "./file-icon";
@@ -143,7 +144,7 @@ function TreeNode({
         onClick={handleDelete}
         className="cursor-pointer gap-2"
       >
-        <Trash2 className="size-3.5" />
+        <HugeiconsIcon icon={Delete02Icon} className="size-3.5" />
         <span>{isFolder ? "Eliminar carpeta" : "Eliminar archivo"}</span>
       </ContextMenuItem>
     </ContextMenuGroup>
@@ -204,7 +205,7 @@ function TreeNode({
             style={{ paddingLeft: `${0.375 + depth * 0.625}rem` }}
             aria-expanded={open}
           >
-            <ChevronRight
+            <HugeiconsIcon icon={ArrowRight01Icon}
               className={`transition-transform duration-200 ${open ? "rotate-90" : ""}`}
             />
             <FolderMaterialIcon folderName={name} isOpen={open} />
@@ -394,7 +395,7 @@ function ExplorerView() {
               <div className="px-2 pt-1 pb-2 border-b border-sidebar-border/40">
                 <div className="flex items-center justify-between px-1.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground/80">
                   <div className="flex items-center gap-1.5">
-                    <Smartphone className="size-3 text-sky-400" />
+                    <HugeiconsIcon icon={SmartPhone01Icon} className="size-3 text-sky-400" />
                     <span>Pantallas</span>
                     <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-sky-500/10 text-sky-400 font-normal">
                       {detectedScreens.length}
@@ -406,7 +407,7 @@ function ExplorerView() {
                     title="Re-escanear pantallas"
                     className="p-1 hover:bg-sidebar-accent/60 rounded text-muted-foreground hover:text-sidebar-foreground transition-colors cursor-pointer"
                   >
-                    <RefreshCw className={cn("size-2.5", isScanningScreens && "animate-spin")} />
+                    <HugeiconsIcon icon={RefreshCwIcon} className={cn("size-2.5", isScanningScreens && "animate-spin")} />
                   </button>
                 </div>
                 <div className="space-y-0.5 mt-0.5">
@@ -417,7 +418,7 @@ function ExplorerView() {
                       className="group flex items-center justify-between gap-2 px-1.5 py-1 rounded-md hover:bg-sidebar-accent/60 text-sidebar-foreground text-xs cursor-pointer transition-colors"
                     >
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <Smartphone className="size-3 text-sky-400 shrink-0" />
+                        <HugeiconsIcon icon={SmartPhone01Icon} className="size-3 text-sky-400 shrink-0" />
                         <div className="flex flex-col min-w-0">
                           <span className="truncate text-[11px] font-medium leading-tight">
                             {s.name}
@@ -437,7 +438,7 @@ function ExplorerView() {
                           title="Abrir en Diseñador"
                           className="p-1 hover:bg-sidebar-accent rounded text-muted-foreground hover:text-sky-400 transition-colors"
                         >
-                          <Layout className="size-2.5" />
+                          <HugeiconsIcon icon={Layout01Icon} className="size-2.5" />
                         </button>
                         <button
                           type="button"
@@ -448,7 +449,7 @@ function ExplorerView() {
                           title="Abrir en Editor"
                           className="p-1 hover:bg-sidebar-accent rounded text-muted-foreground hover:text-foreground transition-colors"
                         >
-                          <Code2 className="size-2.5" />
+                          <HugeiconsIcon icon={SourceCodeIcon} className="size-2.5" />
                         </button>
                       </div>
                     </div>
@@ -472,7 +473,7 @@ function ExplorerView() {
               onClick={() => useWorkspaceStore.getState().setFlutterWizardOpen(true)}
               className="text-xs h-7 gap-1.5 w-full max-w-[180px] cursor-pointer"
             >
-              <Smartphone className="size-3.5" />
+              <HugeiconsIcon icon={SmartPhone01Icon} className="size-3.5" />
               <span>Nuevo proyecto</span>
             </Button>
             <Button
@@ -481,7 +482,7 @@ function ExplorerView() {
               onClick={handleOpenFolder}
               className="text-xs h-7 gap-1.5 w-full max-w-[180px] cursor-pointer"
             >
-              <FolderOpen className="size-3.5" />
+              <HugeiconsIcon icon={FolderOpenIcon} className="size-3.5" />
               <span>Abrir carpeta</span>
             </Button>
           </div>

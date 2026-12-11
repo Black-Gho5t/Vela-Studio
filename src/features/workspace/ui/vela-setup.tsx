@@ -2,7 +2,8 @@ import * as React from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { Button } from "@/components/ui/button";
-import { Zap } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { FlashIcon } from "@hugeicons/core-free-icons";
 
 export function VelaSetupScreen({ onComplete }: { onComplete: () => void }) {
   const [checking, setChecking] = React.useState(true);
@@ -48,7 +49,7 @@ export function VelaSetupScreen({ onComplete }: { onComplete: () => void }) {
     return (
       <div data-tauri-drag-region className="flex h-screen w-screen items-center justify-center bg-background text-foreground select-none">
         <div className="flex flex-col items-center animate-pulse gap-3">
-          <Zap className="size-10 text-primary" />
+          <HugeiconsIcon icon={FlashIcon} className="size-10 text-primary" />
           <h2 className="text-base font-medium text-muted-foreground">Starting Vela Engine...</h2>
         </div>
       </div>
@@ -59,7 +60,7 @@ export function VelaSetupScreen({ onComplete }: { onComplete: () => void }) {
     <div data-tauri-drag-region className="flex h-screen w-screen items-center justify-center bg-background text-foreground p-4 select-none">
       <div className="flex max-w-md w-full flex-col items-center text-center p-8 border border-border rounded-xl bg-card text-card-foreground shadow-xl">
         <div className="flex size-14 items-center justify-center rounded-xl bg-primary/10 text-primary mb-6">
-          <Zap className="size-7 fill-current" />
+          <HugeiconsIcon icon={FlashIcon} className="size-7 fill-current" />
         </div>
         <h1 className="text-2xl font-semibold tracking-tight mb-2">Vela Engine Required</h1>
         <p className="text-muted-foreground text-sm mb-6 leading-relaxed">

@@ -1,14 +1,6 @@
 import * as React from "react";
-import {
-  Bell,
-  BellOff,
-  CheckCircle2,
-  Info,
-  AlertTriangle,
-  XCircle,
-  X,
-  Trash2,
-} from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Alert02Icon, Cancel01Icon, CancelCircleIcon, CheckmarkCircle02Icon, Delete02Icon, InformationCircleIcon, Notification01Icon, NotificationOff01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -64,14 +56,14 @@ export function WorkspaceNotifications({ onClose }: WorkspaceNotificationsProps)
   const getNotificationIcon = (type: WorkspaceNotification["type"]) => {
     switch (type) {
       case "success":
-        return <CheckCircle2 className="size-3.5 text-emerald-500 shrink-0 mt-0.5" />;
+        return <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-3.5 text-emerald-500 shrink-0 mt-0.5" />;
       case "warning":
-        return <AlertTriangle className="size-3.5 text-amber-500 shrink-0 mt-0.5" />;
+        return <HugeiconsIcon icon={Alert02Icon} className="size-3.5 text-amber-500 shrink-0 mt-0.5" />;
       case "error":
-        return <XCircle className="size-3.5 text-destructive shrink-0 mt-0.5" />;
+        return <HugeiconsIcon icon={CancelCircleIcon} className="size-3.5 text-destructive shrink-0 mt-0.5" />;
       case "info":
       default:
-        return <Info className="size-3.5 text-primary shrink-0 mt-0.5" />;
+        return <HugeiconsIcon icon={InformationCircleIcon} className="size-3.5 text-primary shrink-0 mt-0.5" />;
     }
   };
 
@@ -80,7 +72,7 @@ export function WorkspaceNotifications({ onClose }: WorkspaceNotificationsProps)
       {/* Header */}
       <div className="flex h-9 items-center justify-between px-3 shrink-0">
         <div className="flex items-center gap-2">
-          <Bell className="size-3.5 text-primary shrink-0" />
+          <HugeiconsIcon icon={Notification01Icon} className="size-3.5 text-primary shrink-0" />
           <h2 className="text-[11px] font-semibold text-foreground">
             Notificaciones
           </h2>
@@ -105,7 +97,7 @@ export function WorkspaceNotifications({ onClose }: WorkspaceNotificationsProps)
                   />
                 }
               >
-                <Trash2 className="size-3.5" />
+                <HugeiconsIcon icon={Delete02Icon} className="size-3.5" />
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={6}>
                 Limpiar todas
@@ -126,7 +118,7 @@ export function WorkspaceNotifications({ onClose }: WorkspaceNotificationsProps)
                   />
                 }
               >
-                <X className="size-3.5" />
+                <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" />
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={6}>
                 Cerrar panel
@@ -172,7 +164,7 @@ export function WorkspaceNotifications({ onClose }: WorkspaceNotificationsProps)
                     className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity p-0.5 rounded text-muted-foreground hover:text-foreground hover:bg-muted/60 cursor-pointer"
                     aria-label="Descartar notificación"
                   >
-                    <X className="size-3" />
+                    <HugeiconsIcon icon={Cancel01Icon} className="size-3" />
                   </button>
                 </div>
               ))}
@@ -181,7 +173,7 @@ export function WorkspaceNotifications({ onClose }: WorkspaceNotificationsProps)
         ) : (
           <div className="flex flex-col items-center justify-center h-full p-6 text-center">
             <div className="size-9 rounded-full bg-muted/30 flex items-center justify-center mb-2.5 text-muted-foreground/40">
-              <BellOff className="size-4" />
+              <HugeiconsIcon icon={NotificationOff01Icon} className="size-4" />
             </div>
             <p className="text-xs font-medium text-foreground mb-1">
               Sin notificaciones
