@@ -22,7 +22,7 @@ import {
 import { usePlatform } from "@/hooks/use-platform";
 import { cn } from "@/lib/utils";
 
-type WorkspaceMode = "designer" | "editor";
+export type WorkspaceMode = "designer" | "editor";
 
 const modes: { id: WorkspaceMode; label: string }[] = [
   { id: "designer", label: "Diseñador" },
@@ -32,18 +32,29 @@ const modes: { id: WorkspaceMode; label: string }[] = [
 const pillButtonClass =
   "h-6.5 cursor-pointer gap-1.5 rounded-md border border-border/60 bg-muted/40 px-2 text-xs font-medium text-foreground/85 transition-colors hover:bg-muted/80 hover:text-foreground";
 
-export function HubTitlebar() {
+interface HubTitlebarProps {
+  mode: WorkspaceMode;
+  onModeChange: (mode: WorkspaceMode) => void;
+  viewTitle?: string;
+  viewActions?: React.ReactNode;
+}
+
+export function HubTitlebar({
+  mode,
+  onModeChange,
+  viewTitle,
+  viewActions,
+}: HubTitlebarProps) {
   const { open, isMobile } = useSidebar();
   const { hasMacTitleBarOffset } = usePlatform();
   const isSidebarExpanded = open && !isMobile;
 
-  // shortcut: local UI state until workspace mode, project/git/device, and panel stores are wired
-  const [mode, setMode] = React.useState<WorkspaceMode>("designer");
+  // shortcut: local UI state until project/git/device and panel stores are wired
   const [bottomPanelOpen, setBottomPanelOpen] = React.useState(false);
   const [rightPanelOpen, setRightPanelOpen] = React.useState(true);
 
   const handleModeChange = (next: WorkspaceMode) => {
-    setMode(next);
+    onModeChange(next);
     setBottomPanelOpen(next === "editor");
     setRightPanelOpen(next === "designer");
   };
@@ -65,41 +76,60 @@ export function HubTitlebar() {
         className="pointer-events-auto absolute inset-0 z-0"
       />
 
-      {/* Proyecto y rama */}
+      {/* Proyecto y rama (o título de vista cuando no hay proyecto abierto) */}
       <div className="relative z-10 flex min-w-0 items-center gap-1.5">
-        <Button
-          type="button"
-          variant="ghost"
-          size="xs"
-          aria-label="Cambiar proyecto"
-          className="h-6.5 cursor-pointer gap-1 rounded-md px-2 text-xs font-semibold text-foreground hover:bg-muted/60"
-        >
-          <span className="truncate">Vela App</span>
-          <HugeiconsIcon
-            icon={ArrowDown01Icon}
-            strokeWidth={2}
-            className="size-3.5 text-muted-foreground"
-          />
-        </Button>
+        {viewTitle ? (
+          <span
+            data-tauri-drag-region
+            className="truncate px-1 text-xs font-semibold text-foreground"
+          >
+            {viewTitle}
+          </span>
+        ) : (
+          <>
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              aria-label="Cambiar proyecto"
+              className="h-6.5 cursor-pointer gap-1 rounded-md px-2 text-xs font-semibold text-foreground hover:bg-muted/60"
+            >
+              <span className="truncate">Vela App</span>
+              <HugeiconsIcon
+                icon={ArrowDown01Icon}
+                strokeWidth={2}
+                className="size-3.5 text-muted-foreground"
+              />
+            </Button>
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="xs"
-          aria-label="Rama actual"
-          className="h-6 cursor-pointer gap-1 rounded-md border border-border/60 bg-muted/40 px-2 text-[11px] font-medium text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-        >
-          <FluentScm className="size-3.5 shrink-0" />
-          <span className="truncate">main</span>
-        </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              aria-label="Rama actual"
+              className="h-6 cursor-pointer gap-1 rounded-md border border-border/60 bg-muted/40 px-2 text-[11px] font-medium text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+            >
+              <FluentScm className="size-3.5 shrink-0" />
+              <span className="truncate">main</span>
+            </Button>
+          </>
+        )}
       </div>
 
-      {/* Switch Principal (Diseñador / Editor) */}
-      <div
-        role="tablist"
-        aria-label="Modo de trabajo"
-        className="absolute top-1/2 left-1/2 z-10 grid shrink-0 -translate-x-1/2 -translate-y-1/2 grid-cols-2 items-center rounded-lg border border-border/60 bg-muted/50 p-0.5"
-      >
+      {viewTitle && viewActions && (
+        <div className="relative z-10 flex shrink-0 items-center gap-1.5">
+          {viewActions}
+        </div>
+      )}
+
+      {!viewTitle && (
+        <>
+          {/* Switch Principal (Diseñador / Editor) */}
+          <div
+            role="tablist"
+            aria-label="Modo de trabajo"
+            className="absolute top-1/2 left-1/2 z-10 grid shrink-0 -translate-x-1/2 -translate-y-1/2 grid-cols-2 items-center rounded-lg border border-border/60 bg-muted/50 p-0.5"
+          >
         {modes.map(({ id, label }) => {
           const isActive = mode === id;
           return (
@@ -254,6 +284,8 @@ export function HubTitlebar() {
           </Tooltip>
         </div>
       </div>
+        </>
+      )}
     </header>
   );
 }

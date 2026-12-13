@@ -740,6 +740,543 @@ async fn delete_file(path: String) -> Result<(), String> {
     Ok(())
 }
 
+#[derive(Serialize, Deserialize, Clone)]
+struct FlutterSdkInfo {
+    path: String,
+    version: String,
+    channel: String,
+    label: String,
+}
+
+fn is_valid_flutter_project_name(name: &str) -> bool {
+    !name.is_empty()
+        && name.starts_with(|c: char| c.is_ascii_lowercase())
+        && name
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
+}
+
+fn capitalize_channel(channel: &str) -> String {
+    let mut chars = channel.chars();
+    match chars.next() {
+        None => "Stable".to_string(),
+        Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+    }
+}
+
+fn read_sdk_version_info(flutter_bin: &std::path::Path) -> (String, String) {
+    // flutter_bin is typically <sdk_root>/bin/flutter
+    if let Some(sdk_root) = flutter_bin.parent().and_then(|p| p.parent()) {
+        let json_path = sdk_root.join("bin").join("cache").join("flutter.version.json");
+        if let Ok(content) = std::fs::read_to_string(&json_path) {
+            if let Ok(val) = serde_json::from_str::<serde_json::Value>(&content) {
+                let version = val
+                    .get("frameworkVersion")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .trim()
+                    .to_string();
+                let channel = val
+                    .get("channel")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("stable")
+                    .trim()
+                    .to_string();
+                if !version.is_empty() {
+                    return (version, channel);
+                }
+            }
+        }
+
+        let version_file = sdk_root.join("version");
+        if let Ok(content) = std::fs::read_to_string(&version_file) {
+            let version = content.trim().to_string();
+            if !version.is_empty() {
+                return (version, "stable".to_string());
+            }
+        }
+    }
+
+    // Fallback: ask flutter CLI directly
+    if let Ok(output) = std::process::Command::new(flutter_bin)
+        .args(["--version", "--machine"])
+        .output()
+    {
+        if output.status.success() {
+            if let Ok(val) = serde_json::from_slice::<serde_json::Value>(&output.stdout) {
+                let version = val
+                    .get("frameworkVersion")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .trim()
+                    .to_string();
+                let channel = val
+                    .get("channel")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("stable")
+                    .trim()
+                    .to_string();
+                if !version.is_empty() {
+                    return (version, channel);
+                }
+            }
+        }
+    }
+
+    ("Local".to_string(), "stable".to_string())
+}
+
+static FLUTTER_SDK_CACHE: std::sync::OnceLock<std::sync::Mutex<Option<Vec<FlutterSdkInfo>>>> =
+    std::sync::OnceLock::new();
+
+fn detect_flutter_sdks_blocking() -> Vec<FlutterSdkInfo> {
+    use std::collections::HashSet;
+    use std::path::PathBuf;
+    use std::process::Command;
+
+    let bin_name = if cfg!(target_os = "windows") {
+        "flutter.bat"
+    } else {
+        "flutter"
+    };
+
+    let mut candidates: Vec<PathBuf> = Vec::new();
+
+    // Fast path: scan PATH and common SDK locations without spawning any subprocesses
+    if let Some(path_var) = std::env::var_os("PATH") {
+        for dir in std::env::split_paths(&path_var) {
+            candidates.push(dir.join(bin_name));
+        }
+    }
+
+    if let Ok(home) = std::env::var("HOME").or_else(|_| std::env::var("USERPROFILE")) {
+        let home_path = PathBuf::from(home);
+        candidates.push(home_path.join(".vela/flutter/bin").join(bin_name));
+        candidates.push(home_path.join("flutter/bin").join(bin_name));
+        candidates.push(home_path.join("development/flutter/bin").join(bin_name));
+
+        let fvm_dir = home_path.join("fvm/versions");
+        if let Ok(entries) = std::fs::read_dir(&fvm_dir) {
+            for entry in entries.flatten() {
+                candidates.push(entry.path().join("bin").join(bin_name));
+            }
+        }
+    }
+
+    if !cfg!(target_os = "windows") {
+        candidates.push(PathBuf::from("/opt/homebrew/bin/flutter"));
+        candidates.push(PathBuf::from("/usr/local/bin/flutter"));
+    }
+
+    let collect_sdks = |paths: Vec<PathBuf>| -> Vec<FlutterSdkInfo> {
+        let mut seen: HashSet<PathBuf> = HashSet::new();
+        let mut sdks: Vec<FlutterSdkInfo> = Vec::new();
+
+        for candidate in paths {
+            if !candidate.exists() {
+                continue;
+            }
+            let canonical =
+                std::fs::canonicalize(&candidate).unwrap_or_else(|_| candidate.clone());
+            if !seen.insert(canonical.clone()) {
+                continue;
+            }
+
+            let (version, channel) = read_sdk_version_info(&canonical);
+            let label = format!("Flutter {} · {}", version, capitalize_channel(&channel));
+            sdks.push(FlutterSdkInfo {
+                path: canonical.to_string_lossy().to_string(),
+                version,
+                channel,
+                label,
+            });
+        }
+        sdks
+    };
+
+    let mut sdks = collect_sdks(candidates);
+
+    // Slow fallback: only spawn login shell on Unix if fast filesystem scan found nothing
+    if sdks.is_empty() && !cfg!(target_os = "windows") {
+        let shell = std::env::var("SHELL").unwrap_or_else(|_| "/bin/zsh".to_string());
+        if let Ok(output) = Command::new(&shell)
+            .args(["-l", "-c", "which -a flutter 2>/dev/null"])
+            .output()
+        {
+            if output.status.success() {
+                let shell_candidates = String::from_utf8_lossy(&output.stdout)
+                    .lines()
+                    .map(str::trim)
+                    .filter(|l| !l.is_empty())
+                    .map(PathBuf::from)
+                    .collect();
+                sdks = collect_sdks(shell_candidates);
+            }
+        }
+    }
+
+    sdks
+}
+
+#[tauri::command]
+async fn get_flutter_sdks(force_refresh: Option<bool>) -> Result<Vec<FlutterSdkInfo>, String> {
+    let cache = FLUTTER_SDK_CACHE.get_or_init(|| std::sync::Mutex::new(None));
+    if force_refresh != Some(true) {
+        if let Ok(guard) = cache.lock() {
+            if let Some(cached) = guard.as_ref() {
+                return Ok(cached.clone());
+            }
+        }
+    }
+
+    let sdks = tokio::task::spawn_blocking(detect_flutter_sdks_blocking)
+        .await
+        .map_err(|e| format!("Failed to detect Flutter SDKs: {}", e))?;
+
+    if let Ok(mut guard) = cache.lock() {
+        *guard = Some(sdks.clone());
+    }
+
+    Ok(sdks)
+}
+
+fn apply_starter_kit(
+    target_dir: &std::path::Path,
+    project_name: &str,
+    starter_kit: &str,
+    flutter_bin: &str,
+) -> Result<(), String> {
+    let lib_dir = target_dir.join("lib");
+    let app_title = project_name
+        .split('_')
+        .filter(|s| !s.is_empty())
+        .map(capitalize_channel)
+        .collect::<Vec<_>>()
+        .join(" ");
+
+    match starter_kit {
+        "tabs" => {
+            let content = format!(
+                r#"import 'package:flutter/material.dart';
+
+void main() {{
+  runApp(const MyApp());
+}}
+
+class MyApp extends StatelessWidget {{
+  const MyApp({{super.key}});
+
+  @override
+  Widget build(BuildContext context) {{
+    return MaterialApp(
+      title: '{app_title}',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        useMaterial3: true,
+      ),
+      home: const MainTabsScreen(),
+    );
+  }}
+}}
+
+class MainTabsScreen extends StatefulWidget {{
+  const MainTabsScreen({{super.key}});
+
+  @override
+  State<MainTabsScreen> createState() => _MainTabsScreenState();
+}}
+
+class _MainTabsScreenState extends State<MainTabsScreen> {{
+  int _currentIndex = 0;
+
+  static const _screens = <Widget>[
+    _TabPage(title: 'Inicio', icon: Icons.home_rounded),
+    _TabPage(title: 'Explorar', icon: Icons.explore_rounded),
+    _TabPage(title: 'Perfil', icon: Icons.person_rounded),
+  ];
+
+  @override
+  Widget build(BuildContext context) {{
+    return Scaffold(
+      appBar: AppBar(title: const Text('{app_title}')),
+      body: _screens[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (index) => setState(() => _currentIndex = index),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'Inicio'),
+          BottomNavigationBarItem(icon: Icon(Icons.explore_rounded), label: 'Explorar'),
+          BottomNavigationBarItem(icon: Icon(Icons.person_rounded), label: 'Perfil'),
+        ],
+      ),
+    );
+  }}
+}}
+
+class _TabPage extends StatelessWidget {{
+  const _TabPage({{required this.title, required this.icon}});
+
+  final String title;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {{
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 48),
+          const SizedBox(height: 12),
+          Text(title, style: Theme.of(context).textTheme.headlineSmall),
+        ],
+      ),
+    );
+  }}
+}}
+"#
+            );
+            std::fs::write(lib_dir.join("main.dart"), content)
+                .map_err(|e| format!("Failed to write tabs template: {}", e))?;
+        }
+        "auth" => {
+            let content = format!(
+                r#"import 'package:flutter/material.dart';
+
+void main() {{
+  runApp(const MyApp());
+}}
+
+class MyApp extends StatelessWidget {{
+  const MyApp({{super.key}});
+
+  @override
+  Widget build(BuildContext context) {{
+    return MaterialApp(
+      title: '{app_title}',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        useMaterial3: true,
+      ),
+      home: const LoginScreen(),
+    );
+  }}
+}}
+
+class LoginScreen extends StatefulWidget {{
+  const LoginScreen({{super.key}});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}}
+
+class _LoginScreenState extends State<LoginScreen> {{
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  @override
+  void dispose() {{
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }}
+
+  void _handleSignIn() {{
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const HomeScreen()),
+    );
+  }}
+
+  @override
+  Widget build(BuildContext context) {{
+    return Scaffold(
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 360),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  '{app_title}',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 24),
+                TextField(
+                  controller: _emailController,
+                  decoration: const InputDecoration(
+                    labelText: 'Correo electrónico',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _passwordController,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Contraseña',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: _handleSignIn,
+                  child: const Text('Iniciar sesión'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }}
+}}
+
+class HomeScreen extends StatelessWidget {{
+  const HomeScreen({{super.key}});
+
+  @override
+  Widget build(BuildContext context) {{
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('{app_title}'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout_rounded),
+            onPressed: () => Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const LoginScreen()),
+            ),
+          ),
+        ],
+      ),
+      body: const Center(child: Text('Bienvenido a {app_title}')),
+    );
+  }}
+}}
+"#
+            );
+            std::fs::write(lib_dir.join("main.dart"), content)
+                .map_err(|e| format!("Failed to write auth template: {}", e))?;
+        }
+        "gorouter" => {
+            let add_out = if cfg!(target_os = "windows") {
+                std::process::Command::new("cmd")
+                    .current_dir(target_dir)
+                    .args(["/C", flutter_bin, "pub", "add", "go_router"])
+                    .output()
+            } else {
+                std::process::Command::new(flutter_bin)
+                    .current_dir(target_dir)
+                    .args(["pub", "add", "go_router"])
+                    .output()
+            }
+            .map_err(|e| format!("Failed to add go_router dependency: {}", e))?;
+
+            if !add_out.status.success() {
+                let err = String::from_utf8_lossy(&add_out.stderr);
+                return Err(format!("Failed to add go_router: {}", err.trim()));
+            }
+
+            let router_dir = lib_dir.join("router");
+            std::fs::create_dir_all(&router_dir)
+                .map_err(|e| format!("Failed to create router directory: {}", e))?;
+
+            let router_code = format!(
+                r#"import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+final appRouter = GoRouter(
+  initialLocation: '/',
+  routes: [
+    GoRoute(
+      path: '/',
+      builder: (context, state) => const HomeRouteScreen(),
+    ),
+    GoRoute(
+      path: '/details',
+      builder: (context, state) => const DetailsRouteScreen(),
+    ),
+  ],
+);
+
+class HomeRouteScreen extends StatelessWidget {{
+  const HomeRouteScreen({{super.key}});
+
+  @override
+  Widget build(BuildContext context) {{
+    return Scaffold(
+      appBar: AppBar(title: const Text('{app_title}')),
+      body: Center(
+        child: FilledButton(
+          onPressed: () => context.go('/details'),
+          child: const Text('Ir a Detalles'),
+        ),
+      ),
+    );
+  }}
+}}
+
+class DetailsRouteScreen extends StatelessWidget {{
+  const DetailsRouteScreen({{super.key}});
+
+  @override
+  Widget build(BuildContext context) {{
+    return Scaffold(
+      appBar: AppBar(title: const Text('Detalles')),
+      body: Center(
+        child: OutlinedButton(
+          onPressed: () => context.go('/'),
+          child: const Text('Volver al Inicio'),
+        ),
+      ),
+    );
+  }}
+}}
+"#
+            );
+
+            let main_code = format!(
+                r#"import 'package:flutter/material.dart';
+import 'router/app_router.dart';
+
+void main() {{
+  runApp(const MyApp());
+}}
+
+class MyApp extends StatelessWidget {{
+  const MyApp({{super.key}});
+
+  @override
+  Widget build(BuildContext context) {{
+    return MaterialApp.router(
+      title: '{app_title}',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        useMaterial3: true,
+      ),
+      routerConfig: appRouter,
+    );
+  }}
+}}
+"#
+            );
+
+            std::fs::write(router_dir.join("app_router.dart"), router_code)
+                .map_err(|e| format!("Failed to write app_router.dart: {}", e))?;
+            std::fs::write(lib_dir.join("main.dart"), main_code)
+                .map_err(|e| format!("Failed to write main.dart: {}", e))?;
+        }
+        _ => {}
+    }
+
+    Ok(())
+}
+
 #[tauri::command]
 async fn create_flutter_project(
     project_path: String,
@@ -752,155 +1289,198 @@ async fn create_flutter_project(
     ios_language: Option<String>,
     init_git: Option<bool>,
     include_tests: Option<bool>,
+    flutter_bin: Option<String>,
+    starter_kit: Option<String>,
 ) -> Result<String, String> {
-    use std::process::Command;
+    tokio::task::spawn_blocking(move || {
+        use std::process::Command;
 
-    let expanded_path = if project_path.starts_with('~') {
-        if let Some(home) = std::env::var("HOME")
-            .ok()
-            .or_else(|| std::env::var("USERPROFILE").ok())
-        {
-            project_path.replacen("~", &home, 1)
+        if !is_valid_flutter_project_name(&project_name) {
+            return Err(
+                "Nombre de proyecto inválido: usa solo minúsculas, números y guiones bajos, comenzando con una letra."
+                    .to_string(),
+            );
+        }
+
+        let expanded_path = if project_path.starts_with('~') {
+            if let Some(home) = std::env::var("HOME")
+                .ok()
+                .or_else(|| std::env::var("USERPROFILE").ok())
+            {
+                project_path.replacen("~", &home, 1)
+            } else {
+                project_path.clone()
+            }
         } else {
             project_path.clone()
-        }
-    } else {
-        project_path.clone()
-    };
+        };
 
-    // Create target directory cross-platform
-    std::fs::create_dir_all(&expanded_path)
-        .map_err(|e| format!("Failed to create project directory: {}", e))?;
-
-    let template_arg = match template.as_str() {
-        "app" => "--template=app",
-        "empty" => "--template=app",
-        "module" => "--template=module",
-        "package" => "--template=package",
-        "plugin" => "--template=plugin",
-        _ => "--template=app",
-    };
-
-    let supports_platforms = matches!(template.as_str(), "app" | "empty" | "plugin");
-    let mut args: Vec<String> = vec!["create".to_string(), template_arg.to_string()];
-
-    if template == "empty" {
-        args.push("--empty".to_string());
-    }
-
-    if supports_platforms {
-        if let Some(list) = platforms {
-            let valid: Vec<String> = list
-                .into_iter()
-                .filter(|p| {
-                    matches!(
-                        p.as_str(),
-                        "ios" | "android" | "web" | "macos" | "windows" | "linux"
-                    )
-                })
-                .collect();
-            if !valid.is_empty() {
-                args.push(format!("--platforms={}", valid.join(",")));
-            }
-        }
-        if let Some(lang) = android_language.as_deref() {
-            if matches!(lang, "kotlin" | "java") {
-                args.push("--android-language".to_string());
-                args.push(lang.to_string());
-            }
-        }
-        if let Some(lang) = ios_language.as_deref() {
-            if matches!(lang, "swift" | "objc") {
-                args.push("--ios-language".to_string());
-                args.push(lang.to_string());
-            }
-        }
-    }
-
-    if let Some(org_val) = org.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-        args.push("--org".to_string());
-        args.push(org_val.to_string());
-    }
-
-    if let Some(desc_val) = description.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-        args.push("--description".to_string());
-        args.push(desc_val.to_string());
-    }
-
-    args.push("--project-name".to_string());
-    args.push(project_name.clone());
-    args.push(project_name.clone());
-
-    let flutter_bin = resolve_flutter_path();
-    let output = if cfg!(target_os = "windows") {
-        let mut cmd = Command::new("cmd");
-        cmd.current_dir(&expanded_path);
-        cmd.arg("/C").arg(&flutter_bin);
-        for arg in &args {
-            cmd.arg(arg);
-        }
-        cmd.output()
-    } else {
-        // Linux / macOS: first try resolved flutter binary
-        let mut cmd = Command::new(&flutter_bin);
-        cmd.current_dir(&expanded_path);
-        for arg in &args {
-            cmd.arg(arg);
-        }
-        match cmd.output() {
-            Ok(out) => Ok(out),
-            Err(_) => {
-                // Fallback to user login shell passing args safely via "$@"
-                let shell = std::env::var("SHELL").unwrap_or_else(|_| {
-                    if std::path::Path::new("/bin/bash").exists() {
-                        "/bin/bash".to_string()
-                    } else {
-                        "/bin/sh".to_string()
-                    }
-                });
-                let mut fallback = Command::new(&shell);
-                fallback
-                    .current_dir(&expanded_path)
-                    .arg("-l")
-                    .arg("-c")
-                    .arg("flutter \"$@\"")
-                    .arg("--");
-                for arg in &args {
-                    fallback.arg(arg);
-                }
-                fallback.output()
-            }
-        }
-    }
-    .map_err(|e| format!("Failed to execute flutter create: {}", e))?;
-
-    if output.status.success() {
         let target_dir = std::path::Path::new(&expanded_path).join(&project_name);
+        if target_dir.exists() {
+            return Err(format!(
+                "Ya existe una carpeta en {}",
+                target_dir.display()
+            ));
+        }
 
-        if include_tests == Some(false) {
-            let test_dir = target_dir.join("test");
-            if test_dir.exists() {
-                let _ = std::fs::remove_dir_all(&test_dir);
+        // Create target parent directory cross-platform
+        std::fs::create_dir_all(&expanded_path)
+            .map_err(|e| format!("Failed to create project directory: {}", e))?;
+
+        let template_arg = match template.as_str() {
+            "app" => "--template=app",
+            "empty" => "--template=app",
+            "module" => "--template=module",
+            "package" => "--template=package",
+            "plugin" => "--template=plugin",
+            _ => "--template=app",
+        };
+
+        let supports_platforms = matches!(template.as_str(), "app" | "empty" | "plugin");
+        let mut args: Vec<String> = vec!["create".to_string(), template_arg.to_string()];
+
+        if template == "empty"
+            || matches!(
+                starter_kit.as_deref(),
+                Some("blank" | "tabs" | "auth" | "gorouter")
+            )
+        {
+            args.push("--empty".to_string());
+        }
+
+        // Avoid running `pub get` twice when gorouter will immediately run `flutter pub add go_router`
+        if starter_kit.as_deref() == Some("gorouter") {
+            args.push("--no-pub".to_string());
+        }
+
+        if supports_platforms {
+            if let Some(list) = platforms {
+                let valid: Vec<String> = list
+                    .into_iter()
+                    .filter(|p| {
+                        matches!(
+                            p.as_str(),
+                            "ios" | "android" | "web" | "macos" | "windows" | "linux"
+                        )
+                    })
+                    .collect();
+                if !valid.is_empty() {
+                    args.push(format!("--platforms={}", valid.join(",")));
+                }
+            }
+            if let Some(lang) = android_language.as_deref() {
+                if matches!(lang, "kotlin" | "java") {
+                    args.push("--android-language".to_string());
+                    args.push(lang.to_string());
+                }
+            }
+            if let Some(lang) = ios_language.as_deref() {
+                if matches!(lang, "swift" | "objc") {
+                    args.push("--ios-language".to_string());
+                    args.push(lang.to_string());
+                }
             }
         }
 
-        if init_git == Some(true) {
-            let _ = Command::new("git")
-                .current_dir(&target_dir)
-                .arg("init")
-                .output();
+        if let Some(org_val) = org.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+            args.push("--org".to_string());
+            args.push(org_val.to_string());
         }
 
-        Ok(String::from_utf8_lossy(&output.stdout).to_string())
-    } else {
-        let err = String::from_utf8_lossy(&output.stderr).to_string();
-        let out = String::from_utf8_lossy(&output.stdout).to_string();
-        if !err.trim().is_empty() {
-            Err(err)
-        } else {
-            Err(out)
+        if let Some(desc_val) = description
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+        {
+            args.push("--description".to_string());
+            args.push(desc_val.to_string());
         }
-    }
+
+        args.push("--project-name".to_string());
+        args.push(project_name.clone());
+        args.push(project_name.clone());
+
+        let chosen_flutter_bin = flutter_bin
+            .as_deref()
+            .map(str::trim)
+            .filter(|p| !p.is_empty() && std::path::Path::new(p).exists())
+            .map(|p| p.to_string())
+            .unwrap_or_else(resolve_flutter_path);
+
+        let output = if cfg!(target_os = "windows") {
+            let mut cmd = Command::new("cmd");
+            cmd.current_dir(&expanded_path);
+            cmd.arg("/C").arg(&chosen_flutter_bin);
+            for arg in &args {
+                cmd.arg(arg);
+            }
+            cmd.output()
+        } else {
+            // Linux / macOS: first try resolved flutter binary
+            let mut cmd = Command::new(&chosen_flutter_bin);
+            cmd.current_dir(&expanded_path);
+            for arg in &args {
+                cmd.arg(arg);
+            }
+            match cmd.output() {
+                Ok(out) => Ok(out),
+                Err(_) => {
+                    // Fallback to user login shell passing args safely via "$@"
+                    let shell = std::env::var("SHELL").unwrap_or_else(|_| {
+                        if std::path::Path::new("/bin/bash").exists() {
+                            "/bin/bash".to_string()
+                        } else {
+                            "/bin/sh".to_string()
+                        }
+                    });
+                    let mut fallback = Command::new(&shell);
+                    fallback
+                        .current_dir(&expanded_path)
+                        .arg("-l")
+                        .arg("-c")
+                        .arg("flutter \"$@\"")
+                        .arg("--");
+                    for arg in &args {
+                        fallback.arg(arg);
+                    }
+                    fallback.output()
+                }
+            }
+        }
+        .map_err(|e| format!("Failed to execute flutter create: {}", e))?;
+
+        if output.status.success() {
+            if let Some(kit) = starter_kit.as_deref() {
+                apply_starter_kit(&target_dir, &project_name, kit, &chosen_flutter_bin)?;
+            }
+
+            if include_tests == Some(false) {
+                let test_dir = target_dir.join("test");
+                if test_dir.exists() {
+                    let _ = std::fs::remove_dir_all(&test_dir);
+                }
+            }
+
+            if init_git == Some(true) {
+                let _ = Command::new("git")
+                    .current_dir(&target_dir)
+                    .arg("init")
+                    .output();
+            }
+
+            Ok(target_dir.to_string_lossy().to_string())
+        } else {
+            let err = String::from_utf8_lossy(&output.stderr).to_string();
+            let out = String::from_utf8_lossy(&output.stdout).to_string();
+            if !err.trim().is_empty() {
+                Err(err)
+            } else {
+                Err(out)
+            }
+        }
+    })
+    .await
+    .map_err(|e| format!("Project creation task failed: {}", e))?
 }
 
 #[tauri::command]
@@ -1302,6 +1882,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             greet,
+            get_flutter_sdks,
             create_flutter_project,
             get_directory_tree,
             get_directory_children,
@@ -1348,4 +1929,20 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
+}
+
+#[cfg(test)]
+mod wizard_tests {
+    use super::*;
+
+    #[test]
+    fn validates_flutter_project_names() {
+        assert!(is_valid_flutter_project_name("mi_primera_app"));
+        assert!(is_valid_flutter_project_name("app2"));
+        assert!(!is_valid_flutter_project_name(""));
+        assert!(!is_valid_flutter_project_name("MiApp"));
+        assert!(!is_valid_flutter_project_name("mi app"));
+        assert!(!is_valid_flutter_project_name("1app"));
+        assert!(!is_valid_flutter_project_name("../escape"));
+    }
 }
